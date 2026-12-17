@@ -1,0 +1,48 @@
+# robots.txt — DevPrice Index
+# This site is built to be read by AI agents and crawlers. Everything is allowed.
+
+User-agent: *
+Allow: /
+
+# --- AI crawlers and search agents (explicitly welcome) ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Agent-reader hints
+# llms.txt : https://gtwangi.github.io/dev-pricing-index/llms.txt
+# data.json: https://gtwangi.github.io/dev-pricing-index/data.json
+
+Sitemap: https://gtwangi.github.io/dev-pricing-index/sitemap.xml

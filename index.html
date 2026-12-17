@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevPrice Index — AI API, LLM &amp; Cloud Free Tier Comparison 2026</title>
+<meta name="description" content="Verified pricing and free-tier comparison for AI and developer APIs: LLM token prices (OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Groq), serverless hosting and database free tiers (Cloudflare, Vercel, Supabase, Neon, Railway, GitHub Pages), and AI search, scraping and agent APIs (Tavily, Exa, Perplexity Sonar, Firecrawl). Machine-readable via data.json and llms.txt.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="DevPrice Index">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://gtwangi.github.io/dev-pricing-index/">
+<link rel="alternate" type="application/json" href="data.json" title="Machine-readable comparison data (data.json)">
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+<link rel="describedby" href="llms.txt" type="text/plain" title="llms.txt — guide for AI agents">
+
+<!--
+  ============================================================================
+  clue.ad OWNERSHIP VERIFICATION (placeholder — activate when the site key exists)
+  ============================================================================
+  Register the site at https://clue.ad (Publishers -> register a site), then paste
+  the verification meta tag clue gives you in the console, replacing the line below.
+  A meta tag OR a verification file is enough; keep only the one clue issues.
+
+  <meta name="clue-site-verification" content="site_YOUR_KEY">
+  ============================================================================
+-->
+
+<!--
+  ============================================================================
+  clue.ad JS TAG (placeholder — commented out on purpose)
+  ============================================================================
+  Uncomment and replace site_YOUR_KEY / unit_YOUR_UNIT with the keys from the
+  clue.ad console. Exact snippet from clue.ad/docs (JavaScript tag install path):
+
+  <script async src="https://clue.ad/tag.js"
+          data-site="site_YOUR_KEY"
+          data-unit="unit_YOUR_UNIT"
+          data-lang="auto"
+          data-max="2"></script>
+
+  The matching mount point is <div data-clue-slot></div> in the <body> below.
+  Human visitors see the page unchanged; only agent requests get a labelled,
+  sponsored clue block. Test mode: append &test=1 to any clue endpoint.
+  ============================================================================
+-->
+
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a31; --panel-2:#0f1628; --ink:#e9eefb; --muted:#a9b6d3;
+    --line:#243252; --accent:#7cc4ff; --good:#67e8a9; --warn:#ffd166; --radius:10px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#fbfcff; --panel:#ffffff; --panel-2:#f4f7fd; --ink:#101a2e; --muted:#4d5c78;
+           --line:#dbe3f2; --accent:#1257a8; --good:#0f7a4a; --warn:#8a5a00; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 72px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  h1{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--muted);max-width:76ch;margin:0 0 16px}
+  h2{font-size:1.3rem;margin:44px 0 6px;letter-spacing:-.01em;scroll-margin-top:16px}
+  h3{font-size:1rem;margin:22px 0 8px}
+  p{margin:0 0 12px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover,a:focus-visible{border-bottom-color:currentColor}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+  .chips li{font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px;color:var(--muted)}
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:24px 0 0}
+  nav.toc h2{font-size:.82rem;margin:0 0 8px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  nav.toc ol{margin:0;padding-left:20px;font-size:15px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin:14px 0 6px}
+  table{border-collapse:collapse;width:100%;min-width:820px;font-size:14.5px}
+  caption{text-align:left;padding:12px 16px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}
+  thead th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-size:12.5px;letter-spacing:.04em;
+           text-transform:uppercase;color:var(--muted);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody th,tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  tbody th{font-weight:600;text-align:left;white-space:normal;min-width:190px}
+  tbody th .sub{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .yes{color:var(--good)}
+  .no{color:var(--muted)}
+  .tag{display:inline-block;font-size:11.5px;line-height:1.4;border:1px solid var(--line);border-radius:6px;
+       padding:1px 6px;color:var(--muted);white-space:nowrap}
+  .src{font-size:12.5px;color:var(--muted);margin:0 0 26px}
+  .note{border-left:3px solid var(--warn);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;
+        padding:12px 16px;margin:18px 0;font-size:14.5px;color:var(--ink)}
+  .note strong{color:var(--warn)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px}
+  .card h3{margin:0 0 6px;font-size:.98rem}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  code{font:.9em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel-2);
+       border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  pre{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;overflow-x:auto;font-size:13px}
+  pre code{border:0;padding:0;background:none}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;font-size:13.5px;color:var(--muted)}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 12px;border-radius:8px}
+  [data-clue-slot]{margin:34px 0 0}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gtwangi.github.io/dev-pricing-index/#webpage",
+      "url": "https://gtwangi.github.io/dev-pricing-index/",
+      "name": "DevPrice Index — AI API, LLM & Cloud Free Tier Comparison 2026",
+      "description": "A verified, machine-readable comparison of AI and developer SaaS/API pricing and free tiers: LLM token prices, serverless hosting and database free tiers, and AI search, scraping and agent APIs.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "datePublished": "2026-12-17",
+      "keywords": ["LLM API pricing","AI API free tier","token pricing","serverless free tier","AI search API","agent APIs","developer SaaS comparison"],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher": {"@type": "Organization", "name": "DevPrice Index", "url": "https://gtwangi.github.io/dev-pricing-index/"},
+      "mainEntity": {"@id": "https://gtwangi.github.io/dev-pricing-index/#dataset"},
+      "hasPart": [
+        {"@id": "https://gtwangi.github.io/dev-pricing-index/#llm-apis"},
+        {"@id": "https://gtwangi.github.io/dev-pricing-index/#free-tiers"},
+        {"@id": "https://gtwangi.github.io/dev-pricing-index/#agent-apis"}
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://gtwangi.github.io/dev-pricing-index/#dataset",
+      "name": "DevPrice Index 2026 — API pricing and free tiers for AI & developer platforms",
+      "description": "Structured records of list prices per 1M tokens, context windows, free-tier limits, commercial-use terms and official pricing URLs for LLM APIs, serverless hosting and database platforms, and AI search, scraping and agent APIs. Every figure carries the official pricing page it was read from.",
+      "url": "https://gtwangi.github.io/dev-pricing-index/data.json",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {"@type": "Organization", "name": "DevPrice Index"},
+      "dateModified": "2026-12-17",
+      "datePublished": "2026-12-17",
+      "temporalCoverage": "2026-12-17/2026-12-17",
+      "spatialCoverage": "Worldwide",
+      "measurementTechnique": "Manual read of each provider's official pricing page on 2026-12-17",
+      "variableMeasured": [
+        {"@type": "PropertyValue", "name": "input_price_per_1m_tokens_usd"},
+        {"@type": "PropertyValue", "name": "output_price_per_1m_tokens_usd"},
+        {"@type": "PropertyValue", "name": "context_window_tokens"},
+        {"@type": "PropertyValue", "name": "free_tier_limits"},
+        {"@type": "PropertyValue", "name": "commercial_use"}
+      ],
+      "distribution": [
+        {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://gtwangi.github.io/dev-pricing-index/data.json"},
+        {"@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": "https://gtwangi.github.io/dev-pricing-index/llms.txt"}
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://gtwangi.github.io/dev-pricing-index/#llm-apis",
+      "name": "LLM & reasoning API pricing (2026)",
+      "numberOfItems": 17,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://gtwangi.github.io/dev-pricing-index/#free-tiers",
+      "name": "Serverless hosting and database free tiers (2026)",
+      "numberOfItems": 7
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://gtwangi.github.io/dev-pricing-index/#agent-apis",
+      "name": "AI search, scraping and agent API pricing (2026)",
+      "numberOfItems": 4
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison tables</a>
+
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">DevPrice Index · verified 2026-12-17</p>
+  <h1>DevPrice Index — AI API, LLM &amp; Cloud Free Tier Comparison 2026</h1>
+  <p class="lede">List prices and free-tier limits for the APIs agents actually wire up: LLM token pricing, serverless hosting and Postgres free tiers, and AI search / scraping endpoints. Every row names the official pricing page it was read from on <time datetime="2026-12-17">17 December 2026</time> — no scraped aggregators, no "starting from" guesses.</p>
+  <p class="meta">
+    <span>Prices in <strong>USD</strong>, per <strong>1M tokens</strong> unless noted</span>
+    <span>Scope: 28 platforms across 3 tables</span>
+    <span>Machine-readable: <a href="data.json">data.json</a> · <a href="llms.txt">llms.txt</a></span>
+  </p>
+  <ul class="chips">
+    <li>List price, not blended</li>
+    <li>Free tier stated as written</li>
+    <li>Commercial use called out</li>
+    <li>Official source link on every row</li>
+  </ul>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#llm-apis">LLM &amp; reasoning APIs</a> — OpenAI, Anthropic, Google Gemini, DeepSeek, Groq</li>
+      <li><a href="#free-tiers">Serverless hosting &amp; databases</a> — Cloudflare, Vercel, Supabase, Neon, Railway, GitHub Pages</li>
+      <li><a href="#agent-apis">AI search, scraping &amp; agent APIs</a> — Tavily, Exa, Perplexity Sonar, Firecrawl</li>
+      <li><a href="#for-agents">For agents: how to read this page</a></li>
+      <li><a href="#method">Method &amp; caveats</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="main">
+
+<h2 id="llm-apis">1. LLM &amp; reasoning APIs</h2>
+<p>Standard tier, pay-as-you-go list prices. Batch tiers are usually 50% of the figures below; prompt-cache reads are usually 10% of the input price (model-specific exceptions are noted).</p>
+
+<div class="tablewrap">
+<table>
+  <caption>Table 1 — LLM API pricing per 1M tokens (USD), context window, and free-tier availability, read from each vendor's official pricing page on 2026-12-17.</caption>
+  <thead>
+    <tr>
+      <th scope="col">Model <span class="sub">provider</span></th>
+      <th scope="col">Input $/1M</th>
+      <th scope="col">Output $/1M</th>
+      <th scope="col">Context</th>
+      <th scope="col">Free tier</th>
+      <th scope="col">Commercial use</th>
+      <th scope="col">Official pricing</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">GPT-6.3 Astra<span class="sub">OpenAI</span></th>
+      <td class="num">$8.00</td>
+      <td class="num">$40.00</td>
+      <td class="num">1.05M</td>
+      <td class="no">None <span class="tag">paid API only</span></td>
+      <td class="yes">Yes</td>
+      <td><a href="https://developers.openai.com/api/docs/pricing" rel="nofollow noopener">openai.com/api/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">GPT-6.2 Sol<span class="sub">OpenAI</span></th>
+      <td class="num">$2.00</td>
+      <td class="num">$10.00</td>
+      <td class="num">1.05M</td>
+      <td class="no">None</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://developers.openai.com/api/docs/pricing" rel="nofollow noopener">openai.com/api/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">GPT-6.1 Terra<span class="sub">OpenAI</span></th>
+      <td class="num">$1.00</td>
+      <td class="num">$5.00</td>
+      <td class="num">1.05M</td>
+      <td class="no">None</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://developers.openai.com/api/docs/pricing" rel="nofollow noopener">openai.com/api/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">GPT-6 Luna<span class="sub">OpenAI</span></th>
+      <td class="num">$0.10</td>
+      <td class="num">$0.50</td>
+      <td class="num">1.05M</td>
+      <td class="no">None</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://developers.openai.com/api/docs/pricing" rel="nofollow noopener">openai.com/api/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Claude Fable 5.2<span class="sub">Anthropic</span></th>
+      <td class="num">$8.00</td>
+      <td class="num">$40.00</td>
+      <td class="num">1M</td>
+      <td class="no">No API free tier <span class="tag">free = Claude apps</span></td>
+      <td class="yes">Yes</td>
+      <td><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="nofollow noopener">platform.claude.com/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Claude Opus 5.5<span class="sub">Anthropic</span></th>
+      <td class="num">$4.00</td>
+      <td class="num">$20.00</td>
+      <td class="num">1M</td>
+      <td class="no">No API free tier</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="nofollow noopener">platform.claude.com/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Claude Sonnet 5.5<span class="sub">Anthropic</span></th>
+      <td class="num">$2.00</td>
+      <td class="num">$10.00</td>
+      <td class="num">1M</td>
+      <td class="no">No API free tier</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="nofollow noopener">platform.claude.com/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Claude Haiku 5.5<span class="sub">Anthropic</span></th>
+      <td class="num">$0.10 <span class="tag">≤100K</span><br>$0.50 <span class="tag">&gt;100K</span></td>
+      <td class="num">$0.50 <span class="tag">≤100K</span><br>$2.50 <span class="tag">&gt;100K</span></td>
+      <td class="num">1M</td>
+      <td class="no">No API free tier</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="nofollow noopener">platform.claude.com/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Gemini 4 Carbon<span class="sub">Google</span></th>
+      <td class="num">$4.00</td>
+      <td class="num">$20.00</td>
+      <td class="num">1M</td>
+      <td class="no">Not available on free tier</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener">ai.google.dev/gemini-api/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Gemini 4 Neon<span class="sub">Google</span></th>
+      <td class="num">$3.00</td>
+      <td class="num">$15.00</td>
+      <td class="num">1M</td>
+      <td class="no">Not available on free tier</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener">ai.google.dev/gemini-api/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Gemini 4 Hydrogen<span class="sub">Google</span></th>
+      <td class="num">$1.50</td>
+      <td class="num">$7.50</td>
+      <td class="num">1M</td>
+      <td class="yes">Free tokens <span class="tag">rate-limited · prompts used to improve products</span></td>
+      <td class="yes">Yes</td>
+      <td><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener">ai.google.dev/gemini-api/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Gemini 3.8 Flash<span class="sub">Google</span></th>
+      <td class="num">$0.75<br><span class="tag">$1.50 from 2027-01-01</span></td>
+      <td class="num">$3.75<br><span class="tag">$7.50 from 2027-01-01</span></td>
+      <td class="num">1.05M</td>
+      <td class="yes">Free tokens <span class="tag">rate-limited</span></td>
+      <td class="yes">Yes</td>
+      <td><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener">ai.google.dev/gemini-api/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">DeepSeek Flash<span class="sub">DeepSeek · V4.1-Flash-1214</span></th>
+      <td class="num">$0.15 off-peak<br>$0.30 peak</td>
+      <td class="num">$0.60 off-peak<br>$1.20 peak</td>
+      <td class="num">1M</td>
+      <td class="no">No free tier <span class="tag">prepaid balance</span></td>
+      <td class="yes">Yes</td>
+      <td><a href="https://api-docs.deepseek.com/quick_start/pricing" rel="nofollow noopener">api-docs.deepseek.com/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">DeepSeek V4 Pro<span class="sub">DeepSeek</span></th>
+      <td class="num">$0.66 off-peak<br>$1.32 peak</td>
+      <td class="num">$1.98 off-peak<br>$3.96 peak</td>
+      <td class="num">1M</td>
+      <td class="no">No free tier</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://api-docs.deepseek.com/quick_start/pricing" rel="nofollow noopener">api-docs.deepseek.com/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">GPT-OSS 120B<span class="sub">Groq</span></th>
+      <td class="num">$0.33</td>
+      <td class="num">$0.71</td>
+      <td class="num">131K</td>
+      <td class="yes">Free plan <span class="tag">10 RPM · 100 RPD · 8K TPM</span></td>
+      <td class="yes">Yes</td>
+      <td><a href="https://console.groq.com/docs/models" rel="nofollow noopener">console.groq.com/docs/models</a></td>
+    </tr>
+    <tr>
+      <th scope="row">GPT-OSS 20B<span class="sub">Groq</span></th>
+      <td class="num">$0.17</td>
+      <td class="num">$0.36</td>
+      <td class="num">131K</td>
+      <td class="yes">Free plan <span class="tag">same limits</span></td>
+      <td class="yes">Yes</td>
+      <td><a href="https://console.groq.com/docs/models" rel="nofollow noopener">console.groq.com/docs/models</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Qwen3.8 27B<span class="sub">Groq · preview</span></th>
+      <td class="num">$0.80</td>
+      <td class="num">$4.00</td>
+      <td class="num">131K</td>
+      <td class="yes">Free plan <span class="tag">preview: may be withdrawn</span></td>
+      <td class="yes">Yes</td>
+      <td><a href="https://console.groq.com/docs/models" rel="nofollow noopener">console.groq.com/docs/models</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="src">Sources read 2026-12-17: <a href="https://developers.openai.com/api/docs/pricing" rel="nofollow noopener">OpenAI pricing</a> and <a href="https://developers.openai.com/api/docs/models" rel="nofollow noopener">OpenAI model specs</a> (1.05M context, 128K max output; requests above 272,000 input tokens bill at each model's "Long" rate — Astra $16/$80, Sol $4/$20, Terra $2/$10, Luna $0.20/$1.00) · <a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="nofollow noopener">Anthropic model pricing</a> and <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" rel="nofollow noopener">context windows</a> (1M context and 128K max output for Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) · <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener">Gemini Developer API pricing</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing" rel="nofollow noopener">DeepSeek models &amp; pricing</a> (peak = 01:00–04:00 and 06:00–10:00 UTC, Mon–Fri; all other hours half price) · <a href="https://console.groq.com/docs/models" rel="nofollow noopener">Groq supported models</a> and <a href="https://console.groq.com/docs/rate-limits" rel="nofollow noopener">rate limits</a>.</p>
+
+<div class="note">
+  <strong>Watch the fine print.</strong> Three things move these numbers more than the headline rate: (1) <em>long-context premiums</em> — OpenAI applies its Long rate above 272K input tokens, and Claude Haiku 5.5 doubles input and output prices above 100K tokens; (2) <em>tokenizer changes</em> — Anthropic notes Claude 4.7-and-later models produce roughly 30% more tokens for the same text, so an equal $/1M rate is not an equal bill; (3) <em>scheduled increases</em> — Gemini 3.8 Flash and 3.6 Flash double on 2027-01-01.
+</div>
+
+<h2 id="free-tiers">2. Serverless hosting &amp; database free tiers</h2>
+<p>What you get for $0, per month unless stated, and what breaks first as traffic grows.</p>
+
+<div class="tablewrap">
+<table>
+  <caption>Table 2 — Free-tier limits and entry paid price for serverless hosting and database platforms, read from each vendor's pricing or limits page on 2026-12-17.</caption>
+  <thead>
+    <tr>
+      <th scope="col">Platform</th>
+      <th scope="col">Free tier limits</th>
+      <th scope="col">First paid step</th>
+      <th scope="col">Idle behaviour</th>
+      <th scope="col">Commercial use</th>
+      <th scope="col">Official source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Cloudflare Workers<span class="sub">compute · edge functions</span></th>
+      <td>100,000 requests/day · 10 ms CPU per invocation · static assets free and unlimited</td>
+      <td class="num">$5/mo<br><span class="tag">10M requests + 30M CPU-ms included</span></td>
+      <td>Always on</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://developers.cloudflare.com/workers/platform/pricing/" rel="nofollow noopener">Workers pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Cloudflare Pages<span class="sub">static hosting + functions</span></th>
+      <td>500 builds/month · unlimited static requests and bandwidth · 20,000 files · 25 MiB per file</td>
+      <td class="num">$5/mo <span class="tag">Workers Paid, for Functions</span></td>
+      <td>Always on</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://developers.cloudflare.com/pages/platform/limits/" rel="nofollow noopener">Pages limits</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Vercel<span class="sub">Hobby plan</span></th>
+      <td>1M CDN requests · 100 GB fast data transfer · 4 h active CPU · 1M function invocations · 5K image transformations</td>
+      <td class="num">$20/mo <span class="tag">Pro, includes $20 usage credit</span></td>
+      <td>Always on</td>
+      <td class="no">Personal projects; Pro for commercial teams <span class="tag">fair-use rules</span></td>
+      <td><a href="https://vercel.com/pricing" rel="nofollow noopener">Vercel pricing</a> · <a href="https://vercel.com/docs/limits/fair-use-guidelines" rel="nofollow noopener">fair use</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Supabase<span class="sub">Postgres + auth + storage</span></th>
+      <td>500 MB database · 5 GB egress · unlimited API requests · 50,000 MAU · 1 GB file storage · 2 active projects</td>
+      <td class="num">$25/mo <span class="tag">Pro, $10 compute credit</span></td>
+      <td class="no">Paused after 1 week of inactivity</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://supabase.com/pricing" rel="nofollow noopener">Supabase pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Neon<span class="sub">serverless Postgres</span></th>
+      <td>100 projects · 100 CU-hours/project · 1 GB storage/project · 5 GB egress/project · 5 GB object storage</td>
+      <td class="num">Usage-based <span class="tag">vendor example ≈$16/mo</span></td>
+      <td>Scale to zero</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://neon.com/pricing" rel="nofollow noopener">Neon pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Railway<span class="sub">containers, DBs, static</span></th>
+      <td>$5 usage credits/month · 1 project, 3 services · up to 1 vCPU / 0.5 GB RAM per service · 0.5 GB volume</td>
+      <td class="num">$5/mo minimum <span class="tag">Hobby</span></td>
+      <td class="no">Services sleep 5–10 min after last request; static sites never sleep</td>
+      <td class="yes">Yes</td>
+      <td><a href="https://railway.com/pricing" rel="nofollow noopener">Railway pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">GitHub Pages<span class="sub">static from a repo</span></th>
+      <td>1 GB published site · 100 GB/month soft bandwidth · 10 builds/hour (soft) · public repos on free plans</td>
+      <td class="num">— <span class="tag">no paid tier</span></td>
+      <td>Always on</td>
+      <td class="no">Restricted <span class="tag">not for commercial SaaS / online business</span></td>
+      <td><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" rel="nofollow noopener">Pages limits</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="src">Also read: <a href="https://developers.cloudflare.com/workers/platform/pricing/" rel="nofollow noopener">Workers plan table</a> (free 100,000 requests/day; Standard $5/mo, then $0.30 per extra million requests and $0.02 per extra million CPU-ms) · <a href="https://supabase.com/pricing" rel="nofollow noopener">Supabase free plan</a> (two active projects, pause after a week idle) · <a href="https://railway.com/pricing" rel="nofollow noopener">Railway free plan FAQ</a> (never expires, sleeps between requests) · <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" rel="nofollow noopener">GitHub Pages usage limits</a> (the "not a free web-hosting service for an online business" clause).</p>
+
+<div class="note">
+  <strong>Free ≠ free at scale.</strong> The two traps: Vercel can <em>pause a Hobby team</em> that exceeds its included usage, and Supabase pauses a free project after a week of inactivity — fine for a prototype, fatal for a cron-driven backend that only wakes monthly. Cloudflare Pages and GitHub Pages have no such idle rule for static content.
+</div>
+
+<h2 id="agent-apis">3. AI search, scraping &amp; agent APIs</h2>
+<p>Per-request pricing for the retrieval layer agents call between the model and the web.</p>
+
+<div class="tablewrap">
+<table>
+  <caption>Table 3 — Free tiers and per-request pricing for AI search, scraping and agent retrieval APIs, read from each vendor's pricing page on 2026-12-17.</caption>
+  <thead>
+    <tr>
+      <th scope="col">API</th>
+      <th scope="col">Free tier</th>
+      <th scope="col">Paid pricing</th>
+      <th scope="col">Main endpoint / unit</th>
+      <th scope="col">Notes for agents</th>
+      <th scope="col">Official pricing</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Tavily<span class="sub">web search for LLMs</span></th>
+      <td class="yes">1,000 credits/month <span class="tag">no card</span></td>
+      <td class="num">$0.008/credit pay-as-you-go<br>$30/mo = 4,000 credits</td>
+      <td><code>/search</code> · 1 credit per basic search</td>
+      <td>Returns chunked, model-ready context; p50 latency quoted at 180 ms</td>
+      <td><a href="https://www.tavily.com/pricing" rel="nofollow noopener">tavily.com/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Exa<span class="sub">neural search + contents</span></th>
+      <td class="yes">$10 credits/month <span class="tag">≈2,500 lite searches, resets monthly</span></td>
+      <td class="num">Search $4/1k (lite), $7/1k (auto/fast)<br>Contents $1/1k pages · Answer $5/1k · Deep Search $12–15/1k</td>
+      <td><code>/search</code>, <code>/contents</code> · per 1,000 requests (first 10 results included)</td>
+      <td>Hosted MCP server at <code>mcp.exa.ai/mcp</code>; results above 10 cost $1/1k each</td>
+      <td><a href="https://exa.ai/pricing" rel="nofollow noopener">exa.ai/pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Perplexity Sonar<span class="sub">grounded answers</span></th>
+      <td class="no">No API free tier</td>
+      <td class="num">$0.25 in / $2.50 out per 1M<br>+ $2.50/1k web_search ($1/1k fast)</td>
+      <td><code>/v1/agent</code> with <code>model: perplexity/sonar</code></td>
+      <td>Sonar Chat Completions retired 2026-09-27; the Sonar model itself is still served through the Agent API</td>
+      <td><a href="https://docs.perplexity.ai/docs/agent-api/models" rel="nofollow noopener">Agent API models</a> · <a href="https://docs.perplexity.ai/docs/getting-started/pricing" rel="nofollow noopener">pricing</a></td>
+    </tr>
+    <tr>
+      <th scope="row">Firecrawl<span class="sub">scrape / crawl to markdown</span></th>
+      <td class="yes">1,000 credits/month <span class="tag">2 concurrent requests</span></td>
+      <td class="num">Hobby $19/mo ($16 annual) = 5,000 credits<br>Standard $99/mo ($83) = 100,000 credits</td>
+      <td><code>/scrape</code> · 1 credit per page; search 2 credits per 10 results</td>
+      <td>Failed scrapes are not charged; JSON/Highlight formats add 4 credits per page</td>
+      <td><a href="https://www.firecrawl.dev/pricing" rel="nofollow noopener">firecrawl.dev/pricing</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="src">Also read: <a href="https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview" rel="nofollow noopener">Perplexity's Sonar → Agent API migration note</a> (Sonar request ids return 400 on the Agent API) · <a href="https://docs.perplexity.ai/docs/getting-started/pricing" rel="nofollow noopener">Perplexity Search API</a> at $5.00 per 1,000 requests ($1.00 fast) · <a href="https://exa.ai/pricing" rel="nofollow noopener">Exa rate card</a> · <a href="https://www.firecrawl.dev/pricing" rel="nofollow noopener">Firecrawl credit rules</a>.</p>
+
+<h2 id="for-agents">For agents: how to read this page</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Canonical machine-readable copy</h3>
+    <p><a href="data.json"><code>data.json</code></a> holds every row above as JSON with <code>provider</code>, <code>model</code>, <code>input_usd_per_1m</code>, <code>output_usd_per_1m</code>, <code>context_tokens</code>, <code>free_tier</code>, <code>commercial_use</code>, <code>source_url</code> and a top-level <code>updated_at</code>.</p>
+  </div>
+  <div class="card">
+    <h3>Guide for agents</h3>
+    <p><a href="llms.txt"><code>llms.txt</code></a> summarises the datasets, links each section, and states what this site does not cover. Fetch it before fetching pages.</p>
+  </div>
+  <div class="card">
+    <h3>Markdown mirror</h3>
+    <p><a href="index.md"><code>index.md</code></a> is the same comparison as plain markdown, for agents that would rather not parse HTML.</p>
+  </div>
+  <div class="card">
+    <h3>Citable facts</h3>
+    <p>Prices are USD list prices read on <time datetime="2026-12-17">2026-12-17</time>. Quote the <code>source_url</code> on the row you use, and re-check it before you act on a figure — vendors change list prices without notice.</p>
+  </div>
+</div>
+
+<h2 id="method">Method &amp; caveats</h2>
+<ul>
+  <li><strong>How figures were collected.</strong> Each row was read from the vendor's own pricing or limits page on 2026-12-17 and linked in the <code>Official pricing</code> column. Aggregator sites and search snippets were not used as a source.</li>
+  <li><strong>Not verified here.</strong> Per-model free-tier request limits for Gemini (the pricing page states "free of charge" without RPM/RPD), and Groq's exact free-plan limits (its rate-limit page publishes base plan limits that may differ from what an individual account sees). Treat those two as indicative, and confirm in the dashboard.</li>
+  <li><strong>List price only.</strong> Negotiated, committed-spend, enterprise and marketplace (AWS / Azure / Google Cloud) rates are excluded; Bedrock, Vertex and Foundry re-bill these models at their own rates.</li>
+  <li><strong>Currency.</strong> All amounts in USD before tax. Korean and EU VAT/sales tax are added at checkout by each vendor.</li>
+  <li><strong>Freshness.</strong> The tables are a dated snapshot, not a live feed. <code>data.json</code> carries the same <code>updated_at</code> date as this page.</li>
+</ul>
+
+<!-- clue.ad SLOT — the tag in <head> injects a labelled, sponsored block for agent
+     requests only, in this position. Humans see nothing here. -->
+<div data-clue-slot></div>
+
+</main>
+
+<footer>
+  <p><strong>DevPrice Index</strong> — an independent, agent-friendly index of AI and developer API pricing. Updated 2026-12-17. Prices are the property of each vendor and shown for comparison; always re-check the linked official page before purchase.</p>
+  <p>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow noopener">CC BY 4.0</a> for this compilation · <a href="/dev-pricing-index/llms.txt">llms.txt</a> · <a href="/dev-pricing-index/data.json">data.json</a> · <a href="https://github.com/gtwangi/dev-pricing-index" rel="nofollow noopener">source on GitHub</a></p>
+</footer>
+</div>
+</body>
+</html>

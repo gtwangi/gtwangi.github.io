@@ -1,0 +1,430 @@
+{
+  "name": "DevPrice Index 2026",
+  "title": "AI API, LLM & Cloud Free Tier Comparison 2026",
+  "url": "https://gtwangi.github.io/dev-pricing-index/",
+  "updated_at": "2026-12-17",
+  "verified_on": "2026-12-17",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "currency": "USD",
+  "price_unit": "per 1M tokens unless the row states another unit",
+  "method": "Each value was read from the vendor's own pricing or limits page on 2026-12-17; every row carries source_url. List prices only: no negotiated, enterprise or cloud-marketplace rates.",
+  "agent_notes": [
+    "Prices are a dated snapshot, not a live feed. Re-check source_url before acting on a figure.",
+    "input_usd_per_1m and output_usd_per_1m are standard-tier list prices. Batch tiers are commonly 50% of these; prompt-cache reads are commonly 10% of the input price.",
+    "Where a vendor quotes a range or tiered price, price_note explains the condition and the numeric fields carry the lowest (best-case) tier.",
+    "free_tier is the vendor's own wording, compressed. Absence of a free tier is written as 'none'.",
+    "commercial_use is 'yes', 'no' or 'restricted' with a reason in commercial_use_note."
+  ],
+  "datasets": [
+    {
+      "id": "llm-apis",
+      "title": "LLM & reasoning API pricing",
+      "description": "Standard-tier pay-as-you-go list prices per 1M tokens, context window and free-tier availability for frontier and open-weight LLM APIs.",
+      "columns": {
+        "provider": "Vendor name",
+        "model": "Model name as the vendor markets it",
+        "model_id": "API model identifier when the vendor publishes one",
+        "input_usd_per_1m": "USD per 1M input tokens, standard tier",
+        "output_usd_per_1m": "USD per 1M output tokens, standard tier",
+        "cached_input_usd_per_1m": "USD per 1M cached input tokens (prompt-cache read), null when not published",
+        "context_tokens": "Context window in tokens",
+        "max_output_tokens": "Maximum output tokens per request, null when not published",
+        "free_tier": "Free-tier availability in the vendor's own terms",
+        "commercial_use": "yes | no | restricted",
+        "source_url": "Official pricing page the row was read from"
+      },
+      "rows": [
+        {
+          "provider": "OpenAI",
+          "model": "GPT-6.3 Astra",
+          "model_id": "gpt-6.3-astra",
+          "input_usd_per_1m": 8.0,
+          "output_usd_per_1m": 40.0,
+          "cached_input_usd_per_1m": 0.4,
+          "context_tokens": 1050000,
+          "max_output_tokens": 128000,
+          "free_tier": "none",
+          "commercial_use": "yes",
+          "price_note": "Requests above 272,000 input tokens bill at the Long rate: $16 in / $80 out per 1M. Batch tier is $4 in / $20 out.",
+          "source_url": "https://developers.openai.com/api/docs/pricing"
+        },
+        {
+          "provider": "OpenAI",
+          "model": "GPT-6.2 Sol",
+          "model_id": "gpt-6.2-sol",
+          "input_usd_per_1m": 2.0,
+          "output_usd_per_1m": 10.0,
+          "cached_input_usd_per_1m": 0.1,
+          "context_tokens": 1050000,
+          "max_output_tokens": 128000,
+          "free_tier": "none",
+          "commercial_use": "yes",
+          "price_note": "Above 272,000 input tokens: $4 in / $20 out. Batch: $1 in / $5 out.",
+          "source_url": "https://developers.openai.com/api/docs/pricing"
+        },
+        {
+          "provider": "OpenAI",
+          "model": "GPT-6.1 Terra",
+          "model_id": "gpt-6.1-terra",
+          "input_usd_per_1m": 1.0,
+          "output_usd_per_1m": 5.0,
+          "cached_input_usd_per_1m": 0.05,
+          "context_tokens": 1050000,
+          "max_output_tokens": 128000,
+          "free_tier": "none",
+          "commercial_use": "yes",
+          "price_note": "Above 272,000 input tokens: $2 in / $10 out. Batch: $0.50 in / $2.50 out.",
+          "source_url": "https://developers.openai.com/api/docs/pricing"
+        },
+        {
+          "provider": "OpenAI",
+          "model": "GPT-6 Luna",
+          "model_id": "gpt-6-luna",
+          "input_usd_per_1m": 0.1,
+          "output_usd_per_1m": 0.5,
+          "cached_input_usd_per_1m": 0.01,
+          "context_tokens": 1050000,
+          "max_output_tokens": 128000,
+          "free_tier": "none",
+          "commercial_use": "yes",
+          "price_note": "Above 272,000 input tokens: $0.20 in / $1.00 out. Batch: $0.05 in / $0.25 out.",
+          "source_url": "https://developers.openai.com/api/docs/pricing"
+        },
+        {
+          "provider": "Anthropic",
+          "model": "Claude Fable 5.2",
+          "model_id": "claude-fable-5-2",
+          "input_usd_per_1m": 8.0,
+          "output_usd_per_1m": 40.0,
+          "cached_input_usd_per_1m": 0.2,
+          "context_tokens": 1000000,
+          "max_output_tokens": 128000,
+          "free_tier": "none",
+          "commercial_use": "yes",
+          "price_note": "No API free tier; the free Claude plans are chat apps, not API access. Prompt-cache writes: $10 per 1M (5-minute) / $16 per 1M (1-hour).",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "provider": "Anthropic",
+          "model": "Claude Opus 5.5",
+          "model_id": "claude-opus-5-5",
+          "input_usd_per_1m": 4.0,
+          "output_usd_per_1m": 20.0,
+          "cached_input_usd_per_1m": 0.2,
+          "context_tokens": 1000000,
+          "max_output_tokens": 128000,
+          "free_tier": "none",
+          "commercial_use": "yes",
+          "price_note": "Prompt-cache writes: $5 per 1M (5-minute) / $8 per 1M (1-hour).",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "provider": "Anthropic",
+          "model": "Claude Sonnet 5.5",
+          "model_id": "claude-sonnet-5-5",
+          "input_usd_per_1m": 2.0,
+          "output_usd_per_1m": 10.0,
+          "cached_input_usd_per_1m": 0.1,
+          "context_tokens": 1000000,
+          "max_output_tokens": 128000,
+          "free_tier": "none",
+          "commercial_use": "yes",
+          "price_note": "Prompt-cache writes: $2.50 per 1M (5-minute) / $4 per 1M (1-hour).",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "provider": "Anthropic",
+          "model": "Claude Haiku 5.5",
+          "model_id": "claude-haiku-5-5",
+          "input_usd_per_1m": 0.1,
+          "output_usd_per_1m": 0.5,
+          "cached_input_usd_per_1m": 0.01,
+          "context_tokens": 1000000,
+          "max_output_tokens": 128000,
+          "free_tier": "none",
+          "commercial_use": "yes",
+          "price_note": "Prices shown apply to prompts up to 100,000 tokens. Above that: $0.50 in / $2.50 out per 1M (cached $0.05).",
+          "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "provider": "Google",
+          "model": "Gemini 4 Carbon",
+          "model_id": "gemini-4-carbon",
+          "input_usd_per_1m": 4.0,
+          "output_usd_per_1m": 20.0,
+          "cached_input_usd_per_1m": 0.2,
+          "context_tokens": 1048576,
+          "max_output_tokens": null,
+          "free_tier": "not available on the free tier",
+          "commercial_use": "yes",
+          "price_note": "Implicit caching only (explicit caching not supported). Thinking tokens bill at the output rate.",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "provider": "Google",
+          "model": "Gemini 4 Neon",
+          "model_id": "gemini-4-neon",
+          "input_usd_per_1m": 3.0,
+          "output_usd_per_1m": 15.0,
+          "cached_input_usd_per_1m": 0.15,
+          "context_tokens": 1048576,
+          "max_output_tokens": null,
+          "free_tier": "not available on the free tier",
+          "commercial_use": "yes",
+          "price_note": "Implicit caching only.",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "provider": "Google",
+          "model": "Gemini 4 Hydrogen",
+          "model_id": "gemini-4-hydrogen",
+          "input_usd_per_1m": 1.5,
+          "output_usd_per_1m": 7.5,
+          "cached_input_usd_per_1m": 0.075,
+          "context_tokens": 1048576,
+          "max_output_tokens": null,
+          "free_tier": "free input and output tokens, rate-limited; free-tier content is used to improve Google products",
+          "commercial_use": "yes",
+          "price_note": "Implicit caching only.",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "provider": "Google",
+          "model": "Gemini 3.8 Flash",
+          "model_id": "gemini-3.8-flash",
+          "input_usd_per_1m": 0.75,
+          "output_usd_per_1m": 3.75,
+          "cached_input_usd_per_1m": 0.075,
+          "context_tokens": 1048576,
+          "max_output_tokens": null,
+          "free_tier": "free input and output tokens, rate-limited; free-tier content is used to improve Google products",
+          "commercial_use": "yes",
+          "price_note": "Promotional rate through 2026-12-31. From 2027-01-01: $1.50 in / $7.50 out per 1M (cached $0.15).",
+          "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "provider": "DeepSeek",
+          "model": "DeepSeek Flash",
+          "model_id": "deepseek-flash",
+          "input_usd_per_1m": 0.15,
+          "output_usd_per_1m": 0.6,
+          "cached_input_usd_per_1m": 0.003,
+          "context_tokens": 1000000,
+          "max_output_tokens": 384000,
+          "free_tier": "none (prepaid balance)",
+          "commercial_use": "yes",
+          "price_note": "Off-peak price shown. Peak hours (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri) are double: $0.30 in / $1.20 out (cached $0.006). Served by DeepSeek-V4.1-Flash-1214.",
+          "source_url": "https://api-docs.deepseek.com/quick_start/pricing"
+        },
+        {
+          "provider": "DeepSeek",
+          "model": "DeepSeek V4 Pro",
+          "model_id": "deepseek-v4-pro",
+          "input_usd_per_1m": 0.66,
+          "output_usd_per_1m": 1.98,
+          "cached_input_usd_per_1m": 0.022,
+          "context_tokens": 1000000,
+          "max_output_tokens": 384000,
+          "free_tier": "none (prepaid balance)",
+          "commercial_use": "yes",
+          "price_note": "Off-peak price shown. Peak rates: $1.32 in / $3.96 out (cached $0.044). Served by DeepSeek-V4-Pro-0813.",
+          "source_url": "https://api-docs.deepseek.com/quick_start/pricing"
+        },
+        {
+          "provider": "Groq",
+          "model": "GPT-OSS 120B",
+          "model_id": "openai/gpt-oss-120b",
+          "input_usd_per_1m": 0.33,
+          "output_usd_per_1m": 0.71,
+          "cached_input_usd_per_1m": null,
+          "context_tokens": 131072,
+          "max_output_tokens": 65536,
+          "free_tier": "free plan available; published base limits 10 RPM / 100 RPD / 8K TPM / 200K TPD",
+          "commercial_use": "yes",
+          "price_note": "Production model. Reasoning tokens bill as output. Batch API takes 50% off.",
+          "source_url": "https://console.groq.com/docs/models"
+        },
+        {
+          "provider": "Groq",
+          "model": "GPT-OSS 20B",
+          "model_id": "openai/gpt-oss-20b",
+          "input_usd_per_1m": 0.17,
+          "output_usd_per_1m": 0.36,
+          "cached_input_usd_per_1m": null,
+          "context_tokens": 131072,
+          "max_output_tokens": 65536,
+          "free_tier": "free plan available; published base limits 10 RPM / 100 RPD / 8K TPM / 200K TPD",
+          "commercial_use": "yes",
+          "price_note": "Production model, roughly 1,000 tokens per second per Groq.",
+          "source_url": "https://console.groq.com/docs/models"
+        },
+        {
+          "provider": "Groq",
+          "model": "Qwen3.8 27B",
+          "model_id": "qwen/qwen3.8-27b",
+          "input_usd_per_1m": 0.8,
+          "output_usd_per_1m": 4.0,
+          "cached_input_usd_per_1m": null,
+          "context_tokens": 131072,
+          "max_output_tokens": 16384,
+          "free_tier": "free plan available; published base limits 10 RPM / 100 RPD / 8K TPM / 200K TPD",
+          "commercial_use": "yes",
+          "price_note": "Preview model: intended for evaluation and may be discontinued at short notice. Only self-serve Groq model that accepts images.",
+          "source_url": "https://console.groq.com/docs/models"
+        }
+      ]
+    },
+    {
+      "id": "free-tiers",
+      "title": "Serverless hosting & database free tiers",
+      "description": "Free-tier limits, first paid step, idle behaviour and commercial-use terms for serverless compute, static hosting and managed Postgres platforms.",
+      "columns": {
+        "platform": "Vendor name",
+        "product": "Product or plan the free tier applies to",
+        "free_tier_limits": "What the vendor includes for $0",
+        "first_paid_usd_per_month": "Entry paid price in USD per month, null when usage-based with no fixed fee",
+        "idle_behaviour": "What happens to a free resource with no traffic",
+        "commercial_use": "yes | no | restricted",
+        "source_url": "Official pricing or limits page the row was read from"
+      },
+      "rows": [
+        {
+          "platform": "Cloudflare",
+          "product": "Workers",
+          "free_tier_limits": "100,000 requests/day; 10 ms CPU per invocation; static assets free and unlimited; no charge for duration",
+          "first_paid_usd_per_month": 5.0,
+          "paid_note": "$5/mo Workers Paid includes 10M requests and 30M CPU-ms, then $0.30 per extra 1M requests and $0.02 per extra 1M CPU-ms.",
+          "idle_behaviour": "n/a — always available",
+          "commercial_use": "yes",
+          "source_url": "https://developers.cloudflare.com/workers/platform/pricing/"
+        },
+        {
+          "platform": "Cloudflare",
+          "product": "Pages",
+          "free_tier_limits": "500 builds/month; unlimited static requests and bandwidth; 20,000 files; 25 MiB per file; 1 concurrent build",
+          "first_paid_usd_per_month": 5.0,
+          "paid_note": "Static hosting has no paid tier; Pages Functions bill as Workers (from $5/mo).",
+          "idle_behaviour": "n/a — static assets always served",
+          "commercial_use": "yes",
+          "source_url": "https://developers.cloudflare.com/pages/platform/limits/"
+        },
+        {
+          "platform": "Vercel",
+          "product": "Hobby",
+          "free_tier_limits": "1M CDN requests/month; 100 GB fast data transfer; 4 hours active CPU; 1M function invocations; 5K image transformations; 100 deployments/day",
+          "first_paid_usd_per_month": 20.0,
+          "paid_note": "Pro $20/mo includes $20 of usage credit.",
+          "idle_behaviour": "n/a — always available; a team exceeding included usage can be paused",
+          "commercial_use": "restricted",
+          "commercial_use_note": "Hobby is the personal-project plan; commercial teams are expected on Pro. Fair-use rules allow static sites, hybrid apps and marketing/ecommerce sites but forbid proxies, scrapers, load testing and crypto mining.",
+          "source_url": "https://vercel.com/pricing"
+        },
+        {
+          "platform": "Supabase",
+          "product": "Free",
+          "free_tier_limits": "500 MB database per project; 5 GB egress; unlimited API requests; 50,000 monthly active users; 1 GB file storage; shared CPU, 500 MB RAM; max 2 active projects",
+          "first_paid_usd_per_month": 25.0,
+          "paid_note": "Pro from $25/mo includes the first project and $10/mo in compute credits (one Micro instance).",
+          "idle_behaviour": "Free projects are paused after 1 week of inactivity",
+          "commercial_use": "yes",
+          "source_url": "https://supabase.com/pricing"
+        },
+        {
+          "platform": "Neon",
+          "product": "Free",
+          "free_tier_limits": "100 projects; 100 CU-hours per project per month; 1 GB storage per project; 5 GB egress per project; sizes up to 2 CU (8 GB RAM); 5 GB object storage",
+          "first_paid_usd_per_month": null,
+          "paid_note": "Launch is usage-based ($0.106 per CU-hour, $0.35 per GB-month); Neon's own side-project example is about $16/mo.",
+          "idle_behaviour": "Compute scales to zero when idle",
+          "commercial_use": "yes",
+          "source_url": "https://neon.com/pricing"
+        },
+        {
+          "platform": "Railway",
+          "product": "Free",
+          "free_tier_limits": "$5 of usage credits/month; 1 project with up to 3 services; up to 1 vCPU / 0.5 GB RAM per service; 0.5 GB volume storage; no credit card",
+          "first_paid_usd_per_month": 5.0,
+          "paid_note": "Hobby requires $5 minimum usage and includes $5 of credits; cron jobs are trial-only on Free.",
+          "idle_behaviour": "Container services sleep 5-10 min after the last outbound request and wake on the next one; static websites run zero containers and never sleep",
+          "commercial_use": "yes",
+          "source_url": "https://railway.com/pricing"
+        },
+        {
+          "platform": "GitHub",
+          "product": "GitHub Pages",
+          "free_tier_limits": "Published site up to 1 GB; 100 GB/month soft bandwidth; 10 builds/hour soft limit; public repositories on free plans; 10-minute deployment timeout",
+          "first_paid_usd_per_month": null,
+          "paid_note": "No paid Pages tier; larger needs move to another host or a CDN in front.",
+          "idle_behaviour": "n/a — always served",
+          "commercial_use": "restricted",
+          "commercial_use_note": "GitHub states Pages is not intended or allowed as free hosting to run an online business, e-commerce site or a site primarily for commercial transactions or commercial SaaS.",
+          "source_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+        }
+      ]
+    },
+    {
+      "id": "agent-apis",
+      "title": "AI search, scraping & agent API pricing",
+      "description": "Free tiers and per-request pricing for retrieval APIs that agents call between the model and the web.",
+      "columns": {
+        "provider": "Vendor name",
+        "product": "Product or endpoint family",
+        "free_tier": "Free allowance in the vendor's terms",
+        "paid_pricing": "Paid pricing, verbatim unit",
+        "unit": "Billing unit",
+        "agent_notes": "Integration facts that change how an agent should call it",
+        "source_url": "Official pricing page"
+      },
+      "rows": [
+        {
+          "provider": "Tavily",
+          "product": "Search API",
+          "free_tier": "1,000 API credits/month, no credit card",
+          "paid_pricing": "$0.008 per credit pay-as-you-go; Project plan $30/mo for 4,000 credits/month; Enterprise custom",
+          "unit": "credit (1 credit = 1 basic search)",
+          "agent_notes": "Returns chunked, model-ready context; vendor quotes 180 ms p50 on /search.",
+          "source_url": "https://www.tavily.com/pricing"
+        },
+        {
+          "provider": "Exa",
+          "product": "Search, Contents, Answer, Deep Search",
+          "free_tier": "$10 in credits on signup and $10 reset on the 1st of each month (about 2,500 lite searches), no payment method",
+          "paid_pricing": "Search $4 per 1k requests (lite) or $7 per 1k (auto, fast); Contents $1 per 1k pages; Answer $5 per 1k; Deep Search $12-15 per 1k; each result above 10 adds $1 per 1k",
+          "unit": "request (first 10 results included)",
+          "agent_notes": "Hosted MCP server at https://mcp.exa.ai/mcp; Growth plan adds zero data retention and 50 QPS.",
+          "source_url": "https://exa.ai/pricing"
+        },
+        {
+          "provider": "Perplexity",
+          "product": "Sonar (via Agent API)",
+          "free_tier": "none for the API",
+          "paid_pricing": "perplexity/sonar $0.25 in / $2.50 out per 1M tokens (cache read $0.0625) plus web_search $2.50 per 1k invocations (Fast Search $1 per 1k); Search API $5 per 1k requests ($1 fast)",
+          "unit": "tokens + tool invocations",
+          "agent_notes": "Sonar Chat Completions ended 2026-09-27: call POST https://api.perplexity.ai/v1/agent with model perplexity/sonar, or set an effort level. A request with model 'sonar' returns HTTP 400.",
+          "source_url": "https://docs.perplexity.ai/docs/agent-api/models"
+        },
+        {
+          "provider": "Firecrawl",
+          "product": "Scrape, Crawl, Map, Search",
+          "free_tier": "1,000 credits/month, 2 concurrent requests, 10 requests/min on scrape/map/search",
+          "paid_pricing": "Hobby $19/mo monthly ($16/mo annual) for 5,000 credits; Standard $99/mo ($83 annual) for 100,000 credits; Growth $399/mo ($333 annual) for 500,000 credits",
+          "unit": "credit (1 credit = 1 scraped page; search = 2 credits per 10 results)",
+          "agent_notes": "A scrape that returns no result is not charged; JSON, Question and Highlight formats add 4 credits per page.",
+          "source_url": "https://www.firecrawl.dev/pricing"
+        }
+      ]
+    }
+  ],
+  "not_verified": [
+    "Gemini per-model free-tier request limits (RPM/RPD) — the pricing page states free of charge without published limits.",
+    "Groq free-plan limits as seen by an individual account — the rate-limit page publishes base plan limits (10 RPM / 100 RPD / 8K TPM for GPT-OSS models) that may differ from the dashboard.",
+    "Maximum output tokens for Gemini 4 Carbon, Neon, Hydrogen and 3.8 Flash — not stated on the pricing page."
+  ],
+  "changes_to_watch": [
+    "2027-01-01: Gemini 3.8 Flash and 3.6 Flash double to $1.50 in / $7.50 out per 1M.",
+    "2027-01-01: cache writes on all Gemini 4 models cost 1.25x the base input rate (announcement dated 2026-12-17 page).",
+    "2027-01-22: anthropic/claude-opus-4-5 and anthropic/claude-sonnet-4-5 sunset on Perplexity.",
+    "2027-02-28: the promotional Ultrafast pricing on OpenAI's GPT-6.2 Astra and Sol ends; from 2027-03-01 Ultrafast costs 6x the Standard rate for those models."
+  ]
+}
