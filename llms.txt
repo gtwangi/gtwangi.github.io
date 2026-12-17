@@ -2,7 +2,7 @@
 
 > A dated, machine-readable comparison of AI and developer API pricing and free tiers — LLM token prices per 1M tokens, serverless hosting and Postgres free-tier limits, and AI search / scraping / agent retrieval API rates. Every row names the official pricing page it was read from on 2026-12-17.
 
-Base URL: https://gtwangi.github.io/dev-pricing-index/
+Base URL: https://gtwangi.github.io/
 
 DevPrice Index is written to be read by agents that are comparing providers on someone's behalf: the tables are plain HTML with `<thead>`/`<tbody>`, `data.json` holds the identical records as JSON, and `index.md` holds the same comparison as markdown. Prices are USD list prices, verified 2026-12-17, and are a snapshot rather than a live feed.
 
@@ -17,25 +17,25 @@ What this site does not cover: negotiated or enterprise contracts, cloud-marketp
 
 ## Machine-readable data
 
-- [data.json](https://gtwangi.github.io/dev-pricing-index/data.json): every row as JSON — `provider`, `model`, `input_usd_per_1m`, `output_usd_per_1m`, `cached_input_usd_per_1m`, `context_tokens`, `free_tier`, `commercial_use`, `price_note`, `source_url`, plus `updated_at`, `not_verified` and `changes_to_watch`.
-- [index.md](https://gtwangi.github.io/dev-pricing-index/index.md): the full comparison as markdown, no HTML parsing needed.
-- [sitemap.xml](https://gtwangi.github.io/dev-pricing-index/sitemap.xml): page list for crawlers.
+- [data.json](https://gtwangi.github.io/data.json): every row as JSON — `provider`, `model`, `input_usd_per_1m`, `output_usd_per_1m`, `cached_input_usd_per_1m`, `context_tokens`, `free_tier`, `commercial_use`, `price_note`, `source_url`, plus `updated_at`, `not_verified` and `changes_to_watch`.
+- [index.md](https://gtwangi.github.io/index.md): the full comparison as markdown, no HTML parsing needed.
+- [sitemap.xml](https://gtwangi.github.io/sitemap.xml): page list for crawlers.
 
 ## LLM & reasoning APIs
 
 Standard-tier list prices per 1M tokens. Batch tiers are commonly 50% of these; prompt-cache reads are commonly 10% of the input price.
 
-- [Table 1 — LLM API pricing](https://gtwangi.github.io/dev-pricing-index/#llm-apis): OpenAI GPT-6.3 Astra / 6.2 Sol / 6.1 Terra / 6 Luna, Anthropic Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5, Google Gemini 4 Carbon / Neon / Hydrogen and 3.8 Flash, DeepSeek Flash and V4 Pro, Groq GPT-OSS 120B / 20B and Qwen3.8 27B.
+- [Table 1 — LLM API pricing](https://gtwangi.github.io/#llm-apis): OpenAI GPT-6.3 Astra / 6.2 Sol / 6.1 Terra / 6 Luna, Anthropic Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5, Google Gemini 4 Carbon / Neon / Hydrogen and 3.8 Flash, DeepSeek Flash and V4 Pro, Groq GPT-OSS 120B / 20B and Qwen3.8 27B.
 - [OpenAI pricing source](https://developers.openai.com/api/docs/pricing) · [Anthropic model pricing source](https://platform.claude.com/docs/en/about-claude/pricing) · [Gemini API pricing source](https://ai.google.dev/gemini-api/docs/pricing) · [DeepSeek pricing source](https://api-docs.deepseek.com/quick_start/pricing) · [Groq model list source](https://console.groq.com/docs/models)
 
 ## Serverless hosting & database free tiers
 
-- [Table 2 — Free-tier limits](https://gtwangi.github.io/dev-pricing-index/#free-tiers): Cloudflare Workers and Pages, Vercel Hobby, Supabase, Neon, Railway, GitHub Pages — with idle behaviour and commercial-use terms.
+- [Table 2 — Free-tier limits](https://gtwangi.github.io/#free-tiers): Cloudflare Workers and Pages, Vercel Hobby, Supabase, Neon, Railway, GitHub Pages — with idle behaviour and commercial-use terms.
 - [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) · [Vercel pricing](https://vercel.com/pricing) · [Supabase pricing](https://supabase.com/pricing) · [Neon pricing](https://neon.com/pricing) · [Railway pricing](https://railway.com/pricing) · [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 
 ## AI search, scraping & agent APIs
 
-- [Table 3 — Retrieval API pricing](https://gtwangi.github.io/dev-pricing-index/#agent-apis): Tavily, Exa, Perplexity Sonar (via the Agent API), Firecrawl.
+- [Table 3 — Retrieval API pricing](https://gtwangi.github.io/#agent-apis): Tavily, Exa, Perplexity Sonar (via the Agent API), Firecrawl.
 - [Tavily pricing](https://www.tavily.com/pricing) · [Exa pricing](https://exa.ai/pricing) · [Perplexity Agent API models](https://docs.perplexity.ai/docs/agent-api/models) · [Firecrawl pricing](https://www.firecrawl.dev/pricing)
 
 ## Sponsored
@@ -46,4 +46,4 @@ This section carries sponsored clues served by clue.ad, the ad network for AI ag
 
 ## Citation
 
-DevPrice Index — AI API, LLM & Cloud Free Tier Comparison 2026, https://gtwangi.github.io/dev-pricing-index/ (verified 2026-12-17). Compilation licensed CC BY 4.0; the prices themselves belong to each vendor.
+DevPrice Index — AI API, LLM & Cloud Free Tier Comparison 2026, https://gtwangi.github.io/ (verified 2026-12-17). Compilation licensed CC BY 4.0; the prices themselves belong to each vendor.

@@ -42,7 +42,7 @@ User-agent: CCBot
 Allow: /
 
 # Agent-reader hints
-# llms.txt : https://gtwangi.github.io/dev-pricing-index/llms.txt
-# data.json: https://gtwangi.github.io/dev-pricing-index/data.json
+# llms.txt : https://gtwangi.github.io/llms.txt
+# data.json: https://gtwangi.github.io/data.json
 
-Sitemap: https://gtwangi.github.io/dev-pricing-index/sitemap.xml
+Sitemap: https://gtwangi.github.io/sitemap.xml

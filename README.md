@@ -2,7 +2,7 @@
 
 **AI API, LLM & Cloud Free Tier Comparison 2026** — a fast, static comparison hub built to be read by AI agents as much as by people.
 
-Live: <https://gtwangi.github.io/dev-pricing-index/>
+Live: <https://gtwangi.github.io/>
 
 ## What this is
 
@@ -10,9 +10,9 @@ A dated snapshot of list prices and free-tier limits for the platforms developer
 
 | Table | Covers |
 | --- | --- |
-| [LLM & reasoning APIs](https://gtwangi.github.io/dev-pricing-index/#llm-apis) | OpenAI GPT-6.x, Anthropic Claude 5.x, Google Gemini 4 / 3.8, DeepSeek V4, Groq (GPT-OSS, Qwen) — input/output price per 1M tokens, context window, free tier, commercial use |
-| [Serverless hosting & databases](https://gtwangi.github.io/dev-pricing-index/#free-tiers) | Cloudflare Workers & Pages, Vercel Hobby, Supabase, Neon, Railway, GitHub Pages — free allowances, first paid step, idle behaviour, commercial-use terms |
-| [AI search, scraping & agent APIs](https://gtwangi.github.io/dev-pricing-index/#agent-apis) | Tavily, Exa, Perplexity Sonar (Agent API), Firecrawl — free credits and per-request pricing |
+| [LLM & reasoning APIs](https://gtwangi.github.io/#llm-apis) | OpenAI GPT-6.x, Anthropic Claude 5.x, Google Gemini 4 / 3.8, DeepSeek V4, Groq (GPT-OSS, Qwen) — input/output price per 1M tokens, context window, free tier, commercial use |
+| [Serverless hosting & databases](https://gtwangi.github.io/#free-tiers) | Cloudflare Workers & Pages, Vercel Hobby, Supabase, Neon, Railway, GitHub Pages — free allowances, first paid step, idle behaviour, commercial-use terms |
+| [AI search, scraping & agent APIs](https://gtwangi.github.io/#agent-apis) | Tavily, Exa, Perplexity Sonar (Agent API), Firecrawl — free credits and per-request pricing |
 
 Every figure was read from the vendor's own pricing or limits page on **2026-12-17** and is linked in the row's `source_url`. No aggregators, no "starting from" guesses. Anything that could not be confirmed is listed under `not_verified` in `data.json` instead of being invented.
 
