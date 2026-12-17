@@ -2,11 +2,11 @@
 
 > Standard-tier pay-as-you-go list prices per 1M tokens, context window and free-tier availability for frontier and open-weight LLM APIs. All prices in USD list price, verified 2026-12-17. This markdown file is generated from data.json; data.json is canonical.
 
-Base URL: https://gtwangi.github.io/
+Base URL: https://dev-pricing-index.pages.dev/
 
-- Source of truth: https://gtwangi.github.io/data.json
-- Human page: https://gtwangi.github.io/
-- Guide for agents: https://gtwangi.github.io/llms.txt
+- Source of truth: https://dev-pricing-index.pages.dev/data.json
+- Human page: https://dev-pricing-index.pages.dev/
+- Guide for agents: https://dev-pricing-index.pages.dev/llms.txt
 - License: CC BY 4.0
 - Updated: 2026-12-17
 
