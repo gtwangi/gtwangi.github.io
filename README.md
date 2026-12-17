@@ -36,22 +36,16 @@ Every figure was read from the vendor's own pricing or limits page on **2026-12-
 3. Run `python3 tools/build_md.py` to refresh `index.md`.
 4. Commit and push to `main`; GitHub Pages rebuilds on push.
 
-## clue.ad integration (pending keys)
+## clue.ad integration (active)
 
-`clue.ad` is the ad network for AI agents: a labelled, sponsored clue travels with a page only when an agent (not a human) reads it, and the publisher keeps 65%.
+`clue.ad` is the ad network for AI agents: a labelled, sponsored clue travels with a page only when an agent (not a human) reads it, and the publisher keeps 65%. The publisher account is registered (2026-12-17) and the site is wired in:
 
-Two placeholders are already in `index.html`:
+- **Ownership verification**: `<meta name="clue-site-verification" content="0f3f18b7b3585fbd032cd390">` in `<head>`.
+- **JS tag**: in `<head>` — `site_oC2fF7CrF2H8`, `unit_ZpOXUHEGX-M`, `data-lang="auto"`, `data-max="2"`.
+- **Mount point**: `<div data-clue-slot></div>` before `</main>`.
+- **llms.txt**: `## Sponsored` points at `https://clue.ad/v1/serve?site=site_oC2fF7CrF2H8&unit=unit_ZpOXUHEGX-M&format=llms`.
 
-- **Ownership verification** — a commented `<meta name="clue-site-verification" content="site_YOUR_KEY">` block in `<head>`.
-- **JS tag** — the clue.ad snippet in a comment in `<head>`, with its mount point `<div data-clue-slot></div>` already positioned before `</main>`:
-
-```html
-<script async src="https://clue.ad/tag.js"
-        data-site="site_YOUR_KEY" data-unit="unit_YOUR_UNIT"
-        data-lang="auto" data-max="2"></script>
-```
-
-To activate: register the site at <https://clue.ad> as a publisher, copy the verification meta tag and the site/unit keys from the console, replace the placeholders, uncomment the tag, push. `llms.txt` already carries the `## Sponsored` section pointing at `https://clue.ad/v1/serve?site=...&unit=...&format=llms` with `site_YOUR_KEY` / `unit_YOUR_UNIT` placeholders to swap in at the same time.
+Human visitors see the page unchanged. To check what an agent receives, call the serve endpoint with `&test=1`.
 
 ## License
 

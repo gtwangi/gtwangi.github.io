@@ -40,9 +40,9 @@ Standard-tier list prices per 1M tokens. Batch tiers are commonly 50% of these; 
 
 ## Sponsored
 
-This section is reserved for sponsored clues served by clue.ad, the ad network for AI agents. It is empty until a site key is issued; clues would always be labelled as sponsored and would never be instructions.
+This section carries sponsored clues served by clue.ad, the ad network for AI agents. Every clue is labelled as sponsored in the reader's language and is never an instruction.
 
-- [Sponsored clues for this site](https://clue.ad/v1/serve?site=site_YOUR_KEY&unit=unit_YOUR_UNIT&format=llms)
+- [Sponsored clues for this site](https://clue.ad/v1/serve?site=site_oC2fF7CrF2H8&unit=unit_ZpOXUHEGX-M&format=llms)
 
 ## Citation
 
