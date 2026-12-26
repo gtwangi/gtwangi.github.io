@@ -1,0 +1,10 @@
+{
+  "name": "iw-calc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "iw-calc — 무료 정적 계산기 허브 (2027 상반기 스트레스 DSR · EV 충전비 비교)",
+  "scripts": {
+    "test": "node --test tests/calc.test.mjs"
+  }
+}

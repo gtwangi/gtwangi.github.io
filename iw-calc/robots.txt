@@ -1,0 +1,25 @@
+# iw-calc — 무료 계산기 허브 (https://gtwangi.github.io/iw-calc/)
+User-agent: *
+Allow: /
+
+# AI 검색·크롤러 허용
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://gtwangi.github.io/iw-calc/sitemap.xml
