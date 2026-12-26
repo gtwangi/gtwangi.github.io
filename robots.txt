@@ -1,0 +1,5 @@
+# gtwangi.github.io — 정적 계산기 허브 (iw-calc) 안내
+User-agent: *
+Allow: /
+
+Sitemap: https://gtwangi.github.io/iw-calc/sitemap.xml
