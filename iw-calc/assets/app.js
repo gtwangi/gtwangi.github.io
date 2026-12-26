@@ -233,27 +233,33 @@ function renderDSR() {
 
   const r = calcStressDSR(input);
 
-  $('dsr-limit-big').textContent = formatEokMan(r.limitStress);
-  $('dsr-limit-sub').textContent = `${formatInt(r.limitStress)}만 원 · 원리금균등 · 만기 ${formatNumber(input.years)}년`;
+  // 표시 일관성: 만 원 단위로 반올림한 값으로 한도·차이·차이율을 다시 맞춥니다.
+  const limitStressR = Math.round(r.limitStress);
+  const limitNoStressR = Math.round(r.limitNoStress);
+  const diffR = Math.max(0, limitNoStressR - limitStressR);
+  const diffPctR = limitNoStressR > 0 ? (diffR / limitNoStressR) * 100 : 0;
+
+  $('dsr-limit-big').textContent = formatEokMan(limitStressR);
+  $('dsr-limit-sub').textContent = `${formatInt(limitStressR)}만 원 · 원리금균등 · 만기 ${formatNumber(input.years)}년`;
 
   const chip = $('dsr-diff-chip');
-  if (r.diff < 0.5) {
+  if (diffR <= 0) {
     chip.classList.add('is-zero');
     chip.textContent = '스트레스 DSR 미적용 시와 추정 한도가 같습니다';
   } else {
     chip.classList.remove('is-zero');
-    chip.textContent = `미적용 대비 −${formatEokMan(r.diff)} (−${r.diffPct.toFixed(1)}%)`;
+    chip.textContent = `미적용 대비 −${formatEokMan(diffR)} (−${diffPctR.toFixed(1)}%)`;
   }
 
   $('dsr-rate-final').textContent = `${r.appliedRate.toFixed(2)}%`;
   $('dsr-rate-stress').textContent = `${r.stressAdd.toFixed(2)}%p`;
   $('dsr-capacity').textContent = `${formatInt(r.annualCapacity)}만 원`;
 
-  const maxLimit = Math.max(r.limitStress, r.limitNoStress);
-  $('dsr-bar-applied').style.width = `${maxLimit > 0 ? (r.limitStress / maxLimit) * 100 : 0}%`;
-  $('dsr-bar-nostress').style.width = `${maxLimit > 0 ? (r.limitNoStress / maxLimit) * 100 : 0}%`;
-  $('dsr-bar-applied-val').textContent = formatEokMan(r.limitStress);
-  $('dsr-bar-nostress-val').textContent = formatEokMan(r.limitNoStress);
+  const maxLimit = Math.max(limitStressR, limitNoStressR);
+  $('dsr-bar-applied').style.width = `${maxLimit > 0 ? (limitStressR / maxLimit) * 100 : 0}%`;
+  $('dsr-bar-nostress').style.width = `${maxLimit > 0 ? (limitNoStressR / maxLimit) * 100 : 0}%`;
+  $('dsr-bar-applied-val').textContent = formatEokMan(limitStressR);
+  $('dsr-bar-nostress-val').textContent = formatEokMan(limitNoStressR);
 
   $('dsr-bd-stress').textContent = `${formatNumber(input.stressRate, 2)}% × ${Math.round(r.baseRatioPct)}% × ${Math.round(r.typeRatioPct)}% = ${r.stressAdd.toFixed(2)}%p`;
   $('dsr-bd-base-ratio').textContent = `${Math.round(r.baseRatioPct)}% (${r.regionLabel} · ${r.stage}단계)`;
@@ -261,8 +267,8 @@ function renderDSR() {
   $('dsr-bd-rate').textContent = `${input.baseRate.toFixed(2)}% + ${r.stressAdd.toFixed(2)}%p = ${r.appliedRate.toFixed(2)}%`;
   $('dsr-bd-annual').textContent = `${formatInt(input.income)}만 원 × ${formatNumber(input.dsrLimit, 2)}% − ${formatInt(input.existingAnnual)}만 원 = ${formatInt(r.annualCapacity)}만 원`;
   $('dsr-bd-monthly').textContent = `월 ${formatInt(r.monthlyCapacity)}만 원`;
-  $('dsr-bd-nostress').textContent = `${formatEokMan(r.limitNoStress)} (${formatInt(r.limitNoStress)}만 원)`;
-  $('dsr-bd-diff').textContent = r.diff < 0.5 ? '차이 없음' : `−${formatEokMan(r.diff)} (−${r.diffPct.toFixed(2)}%)`;
+  $('dsr-bd-nostress').textContent = `${formatEokMan(limitNoStressR)} (${formatInt(limitNoStressR)}만 원)`;
+  $('dsr-bd-diff').textContent = diffR <= 0 ? '차이 없음' : `−${formatEokMan(diffR)} (−${diffPctR.toFixed(2)}%)`;
 
   const warns = [];
   if (r.capacityExhausted) {
@@ -277,15 +283,21 @@ function renderDSR() {
 }
 
 function buildDSRSummary(input, r) {
+  const limitStressR = Math.round(r.limitStress);
+  const limitNoStressR = Math.round(r.limitNoStress);
+  const diffR = Math.max(0, limitNoStressR - limitStressR);
+  const diffPctR = limitNoStressR > 0 ? (diffR / limitNoStressR) * 100 : 0;
   return [
     '[2027 상반기 스트레스 DSR 예비 계산] 참고용 · 스트레스 금리 미확정',
     `조건: ${r.regionLabel} · ${r.loanTypeLabel} · 기본금리 ${input.baseRate.toFixed(2)}% · 만기 ${formatNumber(input.years)}년 · DSR 한도 ${formatNumber(input.dsrLimit, 2)}%`,
     `적용 스트레스 가산금리: ${formatNumber(input.stressRate, 2)}% × ${Math.round(r.baseRatioPct)}% × ${Math.round(r.typeRatioPct)}% = ${r.stressAdd.toFixed(2)}%p`,
     `최종 적용금리: ${r.appliedRate.toFixed(2)}%`,
     `연간 상환 여력: ${formatManwon(r.annualCapacity)} (월 ${formatManwon(r.monthlyCapacity)})`,
-    `추정 최대 대출한도: ${formatEokMan(r.limitStress)} (${formatInt(r.limitStress)}만 원)`,
-    `스트레스 미적용 시: ${formatEokMan(r.limitNoStress)} (${formatInt(r.limitNoStress)}만 원)`,
-    `한도 차이: −${formatEokMan(r.diff)} (−${r.diffPct.toFixed(1)}%)`,
+    `추정 최대 대출한도: ${formatEokMan(limitStressR)} (${formatInt(limitStressR)}만 원)`,
+    `스트레스 미적용 시: ${formatEokMan(limitNoStressR)} (${formatInt(limitNoStressR)}만 원)`,
+    diffR > 0
+      ? `한도 차이: −${formatEokMan(diffR)} (−${diffPctR.toFixed(1)}%)`
+      : '한도 차이: 없음 (적용 전후 동일)',
     '출처: 금융위원회 공고 제2026-848호(2026-12-18) · 금융위원회 보도자료(2026-12-10)',
     `계산 링크: ${currentShareUrl()}`,
   ].join('\n');
