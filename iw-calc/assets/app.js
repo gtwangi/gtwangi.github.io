@@ -100,10 +100,21 @@ async function copyText(text) {
 
 const tabButtons = $$('.tab[role="tab"]');
 const panels = { dsr: $('panel-dsr'), ev: $('panel-ev') };
+const hasDsr = Boolean(panels.dsr);
+const hasEv = Boolean(panels.ev);
+// 단독 /ev/ 페이지: EV 패널만 있는 페이지에서는 탭 파라미터 없이 EV만 동작합니다.
+const standaloneEv = !hasDsr && hasEv;
+
+function resolveTab(tab) {
+  let next = tab === 'ev' ? 'ev' : 'dsr';
+  if (next === 'ev' && !hasEv) next = 'dsr';
+  if (next === 'dsr' && !hasDsr) next = 'ev';
+  return next;
+}
 
 function buildParams() {
   const p = new URLSearchParams();
-  p.set('tab', currentTab);
+  if (!standaloneEv) p.set('tab', currentTab);
   if (currentTab === 'dsr') {
     const input = readDSRInput();
     p.set('income', trimNum(input.income));
@@ -147,7 +158,7 @@ function writeUrl() {
 }
 
 function setTab(tab, { updateUrl = true, focus = false } = {}) {
-  const next = tab === 'ev' ? 'ev' : 'dsr';
+  const next = resolveTab(tab);
   currentTab = next;
   for (const btn of tabButtons) {
     const active = btn.dataset.tab === next;
@@ -157,7 +168,7 @@ function setTab(tab, { updateUrl = true, focus = false } = {}) {
     if (active && focus) btn.focus();
   }
   for (const [key, panel] of Object.entries(panels)) {
-    panel.hidden = key !== next;
+    if (panel) panel.hidden = key !== next;
   }
   if (updateUrl) writeUrl();
 }
@@ -317,33 +328,36 @@ function resetDSR() {
   writeUrl();
 }
 
-$('dsr-form').addEventListener('submit', (event) => event.preventDefault());
-$('dsr-form').addEventListener('input', () => { renderDSR(); writeUrl(); });
-$('dsr-form').addEventListener('change', () => { renderDSR(); writeUrl(); });
-$('dsr-reset').addEventListener('click', resetDSR);
+// 단독 /ev/ 페이지에는 DSR 패널이 없으므로 DSR 이벤트는 DSR 패널이 있을 때만 연결합니다.
+if (hasDsr) {
+  $('dsr-form').addEventListener('submit', (event) => event.preventDefault());
+  $('dsr-form').addEventListener('input', () => { renderDSR(); writeUrl(); });
+  $('dsr-form').addEventListener('change', () => { renderDSR(); writeUrl(); });
+  $('dsr-reset').addEventListener('click', resetDSR);
 
-// 지역을 바꾸면 스트레스 금리를 해당 지역 기본 하한값으로 다시 채웁니다.
-for (const radio of $$('input[name="dsr-region"]')) {
-  radio.addEventListener('change', () => {
-    if (!radio.checked) return;
-    $('dsr-stress').value = trimNum(getRegion(radio.value).defaultStressRate);
+  // 지역을 바꾸면 스트레스 금리를 해당 지역 기본 하한값으로 다시 채웁니다.
+  for (const radio of $$('input[name="dsr-region"]')) {
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      $('dsr-stress').value = trimNum(getRegion(radio.value).defaultStressRate);
+    });
+  }
+
+  $('dsr-copy-result').addEventListener('click', async () => {
+    const input = readDSRInput();
+    if (!isValidDSRInput(input)) {
+      flash('dsr-msg', '입력값을 확인해 주세요');
+      return;
+    }
+    const ok = await copyText(buildDSRSummary(input, calcStressDSR(input)));
+    flash('dsr-msg', ok ? '결과를 복사했습니다' : '복사에 실패했습니다');
+  });
+
+  $('dsr-copy-link').addEventListener('click', async () => {
+    const ok = await copyText(currentShareUrl());
+    flash('dsr-msg', ok ? '링크를 복사했습니다' : '링크 복사에 실패했습니다');
   });
 }
-
-$('dsr-copy-result').addEventListener('click', async () => {
-  const input = readDSRInput();
-  if (!isValidDSRInput(input)) {
-    flash('dsr-msg', '입력값을 확인해 주세요');
-    return;
-  }
-  const ok = await copyText(buildDSRSummary(input, calcStressDSR(input)));
-  flash('dsr-msg', ok ? '결과를 복사했습니다' : '복사에 실패했습니다');
-});
-
-$('dsr-copy-link').addEventListener('click', async () => {
-  const ok = await copyText(currentShareUrl());
-  flash('dsr-msg', ok ? '링크를 복사했습니다' : '링크 복사에 실패했습니다');
-});
 
 /* ─────────────────────────── EV 충전비 ─────────────────────────── */
 
@@ -460,33 +474,35 @@ function resetEV() {
   writeUrl();
 }
 
-$('ev-form').addEventListener('submit', (event) => event.preventDefault());
-$('ev-form').addEventListener('input', () => { renderEV(); writeUrl(); });
-$('ev-form').addEventListener('change', () => { renderEV(); writeUrl(); });
-$('ev-reset').addEventListener('click', resetEV);
+if (hasEv) {
+  $('ev-form').addEventListener('submit', (event) => event.preventDefault());
+  $('ev-form').addEventListener('input', () => { renderEV(); writeUrl(); });
+  $('ev-form').addEventListener('change', () => { renderEV(); writeUrl(); });
+  $('ev-reset').addEventListener('click', resetEV);
 
-for (const btn of $$('.preset')) {
-  btn.addEventListener('click', () => {
-    $('ev-price').value = btn.dataset.price;
-    renderEV();
-    writeUrl();
+  for (const btn of $$('.preset')) {
+    btn.addEventListener('click', () => {
+      $('ev-price').value = btn.dataset.price;
+      renderEV();
+      writeUrl();
+    });
+  }
+
+  $('ev-copy-result').addEventListener('click', async () => {
+    const input = readEVInput();
+    if (!isValidEVInput(input)) {
+      flash('ev-msg', '입력값을 확인해 주세요');
+      return;
+    }
+    const ok = await copyText(buildEVSummary(input, calcEV(input)));
+    flash('ev-msg', ok ? '결과를 복사했습니다' : '복사에 실패했습니다');
+  });
+
+  $('ev-copy-link').addEventListener('click', async () => {
+    const ok = await copyText(currentShareUrl());
+    flash('ev-msg', ok ? '링크를 복사했습니다' : '링크 복사에 실패했습니다');
   });
 }
-
-$('ev-copy-result').addEventListener('click', async () => {
-  const input = readEVInput();
-  if (!isValidEVInput(input)) {
-    flash('ev-msg', '입력값을 확인해 주세요');
-    return;
-  }
-  const ok = await copyText(buildEVSummary(input, calcEV(input)));
-  flash('ev-msg', ok ? '결과를 복사했습니다' : '복사에 실패했습니다');
-});
-
-$('ev-copy-link').addEventListener('click', async () => {
-  const ok = await copyText(currentShareUrl());
-  flash('ev-msg', ok ? '링크를 복사했습니다' : '링크 복사에 실패했습니다');
-});
 
 /* ─────────────────────────── URL 파라미터 → 입력값 ─────────────────────────── */
 
@@ -500,32 +516,38 @@ function applyParams() {
     $(id).value = String(Math.min(max, Math.max(min, v)));
   };
 
-  // 부동산 · 스트레스 DSR
-  const region = p.get('region');
-  if (region === 'metro' || region === 'local') {
-    $('dsr-region-metro').checked = region === 'metro';
-    $('dsr-region-local').checked = region === 'local';
-  }
-  setVal('dsr-income', 'income', 0, DSR_LIMITS.incomeMax);
-  setVal('dsr-existing', 'existing', 0, DSR_LIMITS.incomeMax);
-  const type = p.get('type');
-  if (type && getLoanType(type).id === type) $('dsr-type').value = type;
-  setVal('dsr-rate', 'rate', 0, DSR_LIMITS.baseRateMax);
-  setVal('dsr-years', 'years', DSR_LIMITS.yearsMin, DSR_LIMITS.yearsMax);
-  setVal('dsr-limit', 'dsr', DSR_LIMITS.dsrLimitMin, DSR_LIMITS.dsrLimitMax);
-  if (p.has('stress')) {
-    setVal('dsr-stress', 'stress', 0, DSR_LIMITS.stressRateMax);
-  } else if (region === 'metro' || region === 'local') {
-    $('dsr-stress').value = trimNum(getRegion(region).defaultStressRate);
+  // 부동산 · 스트레스 DSR (단독 /ev/ 페이지에는 DSR 패널이 없음)
+  if (hasDsr) {
+    const region = p.get('region');
+    if (region === 'metro' || region === 'local') {
+      $('dsr-region-metro').checked = region === 'metro';
+      $('dsr-region-local').checked = region === 'local';
+    }
+    setVal('dsr-income', 'income', 0, DSR_LIMITS.incomeMax);
+    setVal('dsr-existing', 'existing', 0, DSR_LIMITS.incomeMax);
+    const type = p.get('type');
+    if (type && getLoanType(type).id === type) $('dsr-type').value = type;
+    setVal('dsr-rate', 'rate', 0, DSR_LIMITS.baseRateMax);
+    setVal('dsr-years', 'years', DSR_LIMITS.yearsMin, DSR_LIMITS.yearsMax);
+    setVal('dsr-limit', 'dsr', DSR_LIMITS.dsrLimitMin, DSR_LIMITS.dsrLimitMax);
+    if (p.has('stress')) {
+      setVal('dsr-stress', 'stress', 0, DSR_LIMITS.stressRateMax);
+    } else if (region === 'metro' || region === 'local') {
+      $('dsr-stress').value = trimNum(getRegion(region).defaultStressRate);
+    }
   }
 
   // 자동차 · EV 충전비
-  setVal('ev-km', 'km', 0, EV_LIMITS.monthlyKmMax);
-  setVal('ev-eff', 'eff', 0, EV_LIMITS.evEfficiencyMax);
-  setVal('ev-price', 'price', 0, EV_LIMITS.chargePriceMax);
-  setVal('ev-ice-eff', 'ice', 0, EV_LIMITS.iceEfficiencyMax);
-  setVal('ev-fuel', 'fuel', 0, EV_LIMITS.fuelPriceMax);
+  if (hasEv) {
+    setVal('ev-km', 'km', 0, EV_LIMITS.monthlyKmMax);
+    setVal('ev-eff', 'eff', 0, EV_LIMITS.evEfficiencyMax);
+    setVal('ev-price', 'price', 0, EV_LIMITS.chargePriceMax);
+    setVal('ev-ice-eff', 'ice', 0, EV_LIMITS.iceEfficiencyMax);
+    setVal('ev-fuel', 'fuel', 0, EV_LIMITS.fuelPriceMax);
+  }
 
+  if (!hasDsr) return 'ev';
+  if (!hasEv) return 'dsr';
   const tab = p.get('tab');
   return tab === 'ev' ? 'ev' : 'dsr';
 }
@@ -533,13 +555,15 @@ function applyParams() {
 /* ─────────────────────────── 초기화 ─────────────────────────── */
 
 const initialTab = applyParams();
-renderDSR();
-renderEV();
+if (hasDsr) renderDSR();
+if (hasEv) renderEV();
 setTab(initialTab, { updateUrl: false });
 
 // EV 프리셋 금액 목록이 calc.js의 EV_CHARGE_PRESETS와 일치하는지 방어적으로 확인
-for (const preset of EV_CHARGE_PRESETS) {
-  if (!$$('.preset').some((btn) => Number(btn.dataset.price) === preset.price)) {
-    console.warn('EV preset mismatch:', preset.price);
+if (hasEv) {
+  for (const preset of EV_CHARGE_PRESETS) {
+    if (!$$('.preset').some((btn) => Number(btn.dataset.price) === preset.price)) {
+      console.warn('EV preset mismatch:', preset.price);
+    }
   }
 }

@@ -10,6 +10,7 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 두 계산기 탭(부동산·자동차), FAQ, 출처, JSON-LD(WebApplication·FAQPage), Open Graph |
+| `ev/index.html` | 전기차 충전비 계산기 단독 페이지(`/iw-calc/ev/`) — 전용 title·description·canonical·OG·JSON-LD(WebApplication·FAQPage·BreadcrumbList), 같은 `assets/app.js` 재사용 |
 | `assets/styles.css` | 밝은 라이트 톤 반응형 스타일 (`word-break: keep-all`) |
 | `assets/calc.js` | 순수 계산 함수 (스트레스 DSR·EV·포맷터). DOM·네트워크 의존 없음 |
 | `assets/app.js` | UI 연결, 결과 복사, URL 파라미터 공유 |
@@ -36,6 +37,7 @@
   - 금융위원회 보도자료 (2026-12-10) — https://www.fsc.go.kr/no010101/88341
 
 ### 2) 전기차(EV) 충전비 vs 내연기관 유류비 비교 계산기
+- 단독 URL: https://gtwangi.github.io/iw-calc/ev/ (`ev/index.html`) · 기존 `/?tab=ev`도 그대로 동작
 - 입력: 월 주행거리(km), 전기차 전비(km/kWh), 충전 단가(원/kWh, 프리셋 300/350/430원 — 모두 예시 기본값), 비교 내연기관 연비(km/L), 휘발유 가격(원/L)
 - 출력: 월 충전비·월 유류비·월/연 절약 금액·100km당 비용, CSS 가로 막대 비교 차트
 - 에너지 비용만 비교합니다(세금·보험·정비·감가상각 제외).
