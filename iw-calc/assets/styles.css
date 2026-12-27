@@ -130,17 +130,6 @@ button { font: inherit; color: inherit; }
 .brand-text strong { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
 .brand-text small { font-size: 11px; font-weight: 700; color: var(--ink-soft); letter-spacing: .02em; }
 
-.header-badge {
-  font-size: 12px;
-  font-weight: 700;
-  color: #1E3A6E;
-  background: var(--blue-soft);
-  border: 1.5px solid var(--blue-line);
-  border-radius: 999px;
-  padding: 6px 11px;
-  white-space: nowrap;
-}
-
 /* ───────────── 히어로 ───────────── */
 
 .hero { padding: 30px 2px 4px; }
@@ -169,32 +158,15 @@ button { font: inherit; color: inherit; }
   color: var(--ink-soft);
 }
 
-.trust-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin-top: 14px;
-}
-.trust-chips li {
-  font-size: 12px;
-  font-weight: 700;
-  color: #1E3A6E;
-  background: #EAF2FF;
-  border: 1.5px solid var(--blue-line);
-  padding: 6px 11px;
-  border-radius: 999px;
-}
-
 /* ───────────── 탭 ───────────── */
 
 .tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   padding: 6px;
   margin-top: 20px;
-  max-width: 640px;
+  max-width: 780px;
   background: #fff;
   border: 1.5px solid var(--line);
   border-radius: 20px;
@@ -520,6 +492,7 @@ legend.label { padding: 0; }
   font-variant-numeric: tabular-nums;
 }
 .result-big.is-negative { color: var(--amber-deep); }
+.result-big.is-saving { color: var(--green); }
 
 .result-sub {
   margin-top: 6px;
@@ -646,6 +619,73 @@ legend.label { padding: 0; }
   color: var(--green);
   min-height: 1em;
 }
+
+/* 월 상환액 비교 (원리금균등 · 원금균등) */
+.compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed #DCE7F9;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.compare-head em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+}
+.repay-compare { display: grid; gap: 10px; margin-top: 10px; }
+.repay-box {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 14px 8px;
+  min-width: 0;
+}
+.repay-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  padding-bottom: 4px;
+}
+.repay-title em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  margin-left: 4px;
+}
+.repay-rows { display: grid; }
+.repay-rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-top: 1px dashed #DCE7F9;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.repay-rows b {
+  color: var(--ink);
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.repay-rows .repay-delta b { color: var(--amber-deep); }
+.repay-rows .repay-delta.is-down b { color: var(--green); }
+.repay-rows .repay-delta.is-zero b { color: var(--ink-soft); }
 
 /* ───────────── 계산 과정 ───────────── */
 
@@ -856,7 +896,8 @@ legend.label { padding: 0; }
 }
 
 @media (max-width: 380px) {
-  .header-badge { display: none; }
+  .tabs { gap: 6px; padding: 5px; }
+  .tab { padding: 10px 9px; }
   .stat-grid { gap: 6px; }
   .stat { padding: 9px 8px; }
   .breakdown > div { gap: 8px; }

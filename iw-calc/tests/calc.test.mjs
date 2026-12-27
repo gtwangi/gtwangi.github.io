@@ -4,8 +4,11 @@ import assert from 'node:assert/strict';
 import {
   DSR_DEFAULTS,
   EV_DEFAULTS,
+  RATE_DEFAULTS,
+  RATE_BALANCE_PRESETS,
   calcStressDSR,
   calcEV,
+  calcRateHike,
   annuityLoanLimit,
   annuityMonthlyPayment,
   getTypeRatio,
@@ -15,6 +18,8 @@ import {
   formatInt,
   formatNumber,
   formatManwon,
+  formatSignedWon,
+  formatSignedPp,
 } from '../assets/calc.js';
 
 /** 부동소수점 비교 (허용오차 0.01) */
@@ -238,6 +243,101 @@ test('EV 경계값: 전비·연비 0이면 NaN 없이 0 처리', () => {
   assert.equal(zeroKm.monthlySaving, 0);
 });
 
+/* ───────────── 주담대 금리 인상 단위 테스트 ───────────── */
+
+test('주담대 금리 인상 기본값: 5억 원·4.17%→4.70%·30년 → +0.53%p, 월 +220,833원, 연 +2,650,000원', () => {
+  assert.equal(RATE_DEFAULTS.balance, 50000);
+  assert.equal(RATE_DEFAULTS.oldRate, 4.17);
+  assert.equal(RATE_DEFAULTS.newRate, 4.7);
+  assert.equal(RATE_DEFAULTS.years, 30);
+  assert.deepEqual(RATE_BALANCE_PRESETS.map((p) => p.balance), [30000, 40000, 50000, 70000]);
+
+  const r = calcRateHike({ ...RATE_DEFAULTS });
+  assert.equal(r.direction, 'up');
+  close(r.deltaPctP, 0.53, 1e-9);
+  assert.equal(r.principal, 500000000);
+  assert.equal(r.months, 360);
+  // 단순 연이자 기준: 5억 × 4.17% ÷ 12 = 1,737,500원 / 5억 × 4.70% ÷ 12 = 1,958,333.33원
+  close(r.oldMonthlySimple, 1737500, 0.01);
+  close(r.newMonthlySimple, 1958333.33, 0.01);
+  close(r.monthlyExtra, 220833.33, 0.01);
+  close(r.annualExtra, 2650000, 0.01);
+  // 원리금균등: 기존 2,436,338.99원 → 변경 2,593,189.05원, 차이 +156,850.06원
+  close(r.annuityOld, 2436338.99, 0.02);
+  close(r.annuityNew, 2593189.05, 0.02);
+  close(r.annuityDiff, 156850.06, 0.02);
+  // 원금균등 첫 달: 월 원금 1,388,888.89원 + 첫 달 이자
+  close(r.equalPrincipalMonthly, 1388888.89, 0.01);
+  close(r.equalFirstOld, 3126388.89, 0.01);
+  close(r.equalFirstNew, 3347222.22, 0.01);
+  close(r.equalFirstDiff, 220833.33, 0.01);
+});
+
+test('주담대 잔액 칩 3억·4억·7억: 단순 월/연 추가 부담', () => {
+  const expected = [
+    [30000, 132500, 1590000],
+    [40000, 176666.67, 2120000],
+    [70000, 309166.67, 3710000],
+  ];
+  for (const [balance, monthly, annual] of expected) {
+    const r = calcRateHike({ ...RATE_DEFAULTS, balance });
+    close(r.monthlyExtra, monthly, 0.02);
+    close(r.annualExtra, annual, 0.02);
+    assert.equal(r.direction, 'up');
+  }
+});
+
+test('주담대 금리 인하: 4.70%→4.17%는 부호가 반대이고 direction=down', () => {
+  const r = calcRateHike({ ...RATE_DEFAULTS, oldRate: 4.7, newRate: 4.17 });
+  assert.equal(r.direction, 'down');
+  close(r.deltaPctP, -0.53, 1e-9);
+  close(r.monthlyExtra, -220833.33, 0.01);
+  close(r.annualExtra, -2650000, 0.01);
+  close(r.annuityDiff, -156850.06, 0.02);
+  close(r.equalFirstDiff, -220833.33, 0.01);
+});
+
+test('주담대 금리 동일: 변동 없음(direction=same, 차이 0)', () => {
+  const r = calcRateHike({ ...RATE_DEFAULTS, newRate: 4.17 });
+  assert.equal(r.direction, 'same');
+  assert.equal(r.deltaPctP, 0);
+  assert.equal(r.monthlyExtra, 0);
+  assert.equal(r.annualExtra, 0);
+  assert.equal(r.annuityDiff, 0);
+  assert.equal(r.equalFirstDiff, 0);
+});
+
+test('주담대 경계값: 잔액 0·만기 0·빈 값이 와도 NaN 없이 0 처리', () => {
+  const zeroBalance = calcRateHike({ ...RATE_DEFAULTS, balance: 0 });
+  assert.equal(zeroBalance.principal, 0);
+  assert.equal(zeroBalance.monthlyExtra, 0);
+  assert.equal(zeroBalance.annuityOld, 0);
+  assert.equal(zeroBalance.equalFirstOld, 0);
+
+  const zeroYears = calcRateHike({ ...RATE_DEFAULTS, years: 0 });
+  assert.equal(zeroYears.months, 0);
+  assert.equal(zeroYears.annuityOld, 0);
+  assert.equal(zeroYears.annuityNew, 0);
+  assert.equal(zeroYears.equalFirstOld, 0);
+  // 단순 이자는 만기와 무관하게 계산
+  close(zeroYears.monthlyExtra, 220833.33, 0.01);
+
+  const zeroRates = calcRateHike({ ...RATE_DEFAULTS, oldRate: 0, newRate: 0 });
+  assert.equal(zeroRates.direction, 'same');
+  assert.equal(zeroRates.monthlyExtra, 0);
+  // 0% 원리금균등은 원금 ÷ 개월 수
+  close(zeroRates.annuityOld, 500000000 / 360, 0.01);
+  close(zeroRates.equalFirstOld, 500000000 / 360, 0.01);
+
+  const bad = calcRateHike({ balance: NaN, oldRate: undefined, newRate: NaN, years: '30' });
+  assert.equal(bad.balanceMan, 0);
+  assert.equal(bad.oldRate, 0);
+  assert.equal(bad.newRate, 0);
+  assert.equal(bad.years, 30);
+  assert.equal(Number.isNaN(bad.monthlyExtra), false);
+  assert.equal(Number.isNaN(bad.annuityDiff), false);
+});
+
 /* ───────────── 표시용 포맷터 ───────────── */
 
 test('포맷터: 억/만 원, 원, 숫자', () => {
@@ -265,4 +365,17 @@ test('포맷터: 억/만 원, 원, 숫자', () => {
   assert.equal(formatNumber(30.5), '30.5');
   assert.equal(formatNumber(5.5), '5.5');
   assert.equal(formatNumber(12.0), '12');
+});
+
+test('부호 포함 포맷터: 원·%p', () => {
+  assert.equal(formatSignedWon(220833.33), '+220,833원');
+  assert.equal(formatSignedWon(2650000), '+2,650,000원');
+  assert.equal(formatSignedWon(-220833.33), '−220,833원');
+  assert.equal(formatSignedWon(-0.2), '0원');
+  assert.equal(formatSignedWon(0), '0원');
+
+  assert.equal(formatSignedPp(0.53), '+0.53%p');
+  assert.equal(formatSignedPp(-0.53), '−0.53%p');
+  assert.equal(formatSignedPp(0), '0.00%p');
+  assert.equal(formatSignedPp(-0.0001), '0.00%p');
 });
