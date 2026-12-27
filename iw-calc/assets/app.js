@@ -9,8 +9,11 @@ import {
   EV_DEFAULTS,
   EV_LIMITS,
   EV_CHARGE_PRESETS,
+  RATE_DEFAULTS,
+  RATE_LIMITS,
   calcStressDSR,
   calcEV,
+  calcRateHike,
   getLoanType,
   getRegion,
   getTypeRatio,
@@ -20,6 +23,8 @@ import {
   formatEokMan,
   formatCompactWon,
   formatNumber,
+  formatSignedWon,
+  formatSignedPp,
   trimNum,
 } from './calc.js';
 
@@ -99,17 +104,19 @@ async function copyText(text) {
 /* ─────────────────────────── 탭 · URL ─────────────────────────── */
 
 const tabButtons = $$('.tab[role="tab"]');
-const panels = { dsr: $('panel-dsr'), ev: $('panel-ev') };
+const panels = { dsr: $('panel-dsr'), rate: $('panel-rate'), ev: $('panel-ev') };
 const hasDsr = Boolean(panels.dsr);
+const hasRate = Boolean(panels.rate);
 const hasEv = Boolean(panels.ev);
 // 단독 /ev/ 페이지: EV 패널만 있는 페이지에서는 탭 파라미터 없이 EV만 동작합니다.
 const standaloneEv = !hasDsr && hasEv;
 
 function resolveTab(tab) {
-  let next = tab === 'ev' ? 'ev' : 'dsr';
-  if (next === 'ev' && !hasEv) next = 'dsr';
-  if (next === 'dsr' && !hasDsr) next = 'ev';
-  return next;
+  if (panels[tab]) return tab;
+  if (hasDsr) return 'dsr';
+  if (hasRate) return 'rate';
+  if (hasEv) return 'ev';
+  return 'dsr';
 }
 
 function buildParams() {
@@ -125,6 +132,12 @@ function buildParams() {
     p.set('years', trimNum(input.years));
     p.set('dsr', trimNum(input.dsrLimit));
     p.set('stress', trimNum(input.stressRate));
+  } else if (currentTab === 'rate') {
+    const input = readRateInput();
+    p.set('bal', trimNum(input.balance));
+    p.set('old', trimNum(input.oldRate));
+    p.set('new', trimNum(input.newRate));
+    p.set('term', trimNum(input.years));
   } else {
     const input = readEVInput();
     p.set('km', trimNum(input.monthlyKm));
@@ -504,6 +517,184 @@ if (hasEv) {
   });
 }
 
+/* ─────────────────────────── 주담대 금리 인상 ─────────────────────────── */
+
+function readRateInput() {
+  return {
+    balance: Math.max(0, readFinite('rate-balance', 0)), // 만 원
+    oldRate: Math.max(0, readFinite('rate-old', 0)),
+    newRate: Math.max(0, readFinite('rate-new', 0)),
+    years: readFinite('rate-years', 0),
+  };
+}
+
+function isValidRateInput(input) {
+  return input.balance > 0 && input.balance <= RATE_LIMITS.balanceMax
+    && input.oldRate <= RATE_LIMITS.rateMax
+    && input.newRate <= RATE_LIMITS.rateMax
+    && input.years >= RATE_LIMITS.yearsMin && input.years <= RATE_LIMITS.yearsMax;
+}
+
+const RATE_BD_IDS = [
+  'rate-bd-delta', 'rate-bd-old-monthly', 'rate-bd-new-monthly', 'rate-bd-monthly-extra',
+  'rate-bd-annual-extra', 'rate-bd-annuity', 'rate-bd-equal', 'rate-bd-term',
+];
+
+/** +265만 원 / −265만 원 / 0원 */
+function signedCompactWon(v) {
+  const n = Math.round(Number(v) || 0);
+  if (n === 0) return '0원';
+  return `${n > 0 ? '+' : '−'}${formatCompactWon(Math.abs(n))}`;
+}
+
+function syncBalanceChips(balance) {
+  for (const btn of $$('.balance-chip')) {
+    const active = Number(btn.dataset.balance) === Number(balance);
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+}
+
+function setDeltaRow(rowId, diff) {
+  const row = $(rowId);
+  row.classList.toggle('is-down', diff < 0);
+  row.classList.toggle('is-zero', Math.round(diff) === 0);
+}
+
+function renderRate() {
+  const input = readRateInput();
+  syncBalanceChips(input.balance);
+
+  const valid = isValidRateInput(input);
+  $('rate-empty').hidden = valid;
+  $('rate-result-body').hidden = !valid;
+  if (!valid) {
+    for (const id of RATE_BD_IDS) $(id).textContent = '—';
+    return;
+  }
+
+  const r = calcRateHike(input);
+  const dir = r.direction;
+
+  $('rate-kicker').textContent = dir === 'up'
+    ? '월 이자 추가 부담 (단순 연이자 기준)'
+    : dir === 'down'
+      ? '월 이자 감소액 (단순 연이자 기준)'
+      : '월 이자 변화 (단순 연이자 기준)';
+
+  const big = $('rate-big');
+  big.classList.toggle('is-negative', dir === 'up');
+  big.classList.toggle('is-saving', dir === 'down');
+  if (dir === 'same') {
+    big.textContent = '변동 없음';
+    $('rate-sub').textContent = '기존 금리와 변경 금리가 같아 추가 부담이 없습니다';
+  } else {
+    big.textContent = `월 ${formatSignedWon(r.monthlyExtra)}`;
+    $('rate-sub').textContent = `연 ${formatSignedWon(r.annualExtra)} · 단순 연이자 ÷ 12 기준`;
+  }
+
+  const chip = $('rate-delta-chip');
+  chip.classList.toggle('is-zero', dir === 'same');
+  chip.textContent = dir === 'same'
+    ? `금리 변동 없음 (${input.oldRate.toFixed(2)}%)`
+    : `금리 변동 폭 ${formatSignedPp(r.deltaPctP)} (${input.oldRate.toFixed(2)}% → ${input.newRate.toFixed(2)}%)`;
+
+  $('rate-old-interest').textContent = formatCompactWon(r.oldMonthlySimple);
+  $('rate-new-interest').textContent = formatCompactWon(r.newMonthlySimple);
+  $('rate-annual-k').textContent = dir === 'down' ? '연 절감액' : dir === 'up' ? '연 추가 부담' : '연 이자 변화';
+  $('rate-annual-extra').textContent = signedCompactWon(r.annualExtra);
+
+  const maxInterest = Math.max(r.oldMonthlySimple, r.newMonthlySimple);
+  $('rate-bar-old').style.width = `${maxInterest > 0 ? (r.oldMonthlySimple / maxInterest) * 100 : 0}%`;
+  $('rate-bar-new').style.width = `${maxInterest > 0 ? (r.newMonthlySimple / maxInterest) * 100 : 0}%`;
+  $('rate-val-old').textContent = formatCompactWon(r.oldMonthlySimple);
+  $('rate-val-new').textContent = formatCompactWon(r.newMonthlySimple);
+  $('rate-note-old').textContent = `${input.oldRate.toFixed(2)}%`;
+  $('rate-note-new').textContent = `${input.newRate.toFixed(2)}%`;
+
+  $('rate-compare-note').textContent = `남은 만기 ${formatNumber(input.years)}년 · ${r.months}개월 기준`;
+  $('rate-annuity-old').textContent = formatWon(r.annuityOld);
+  $('rate-annuity-new').textContent = formatWon(r.annuityNew);
+  $('rate-annuity-diff').textContent = formatSignedWon(r.annuityDiff);
+  setDeltaRow('rate-annuity-delta-row', r.annuityDiff);
+  $('rate-equal-old').textContent = formatWon(r.equalFirstOld);
+  $('rate-equal-new').textContent = formatWon(r.equalFirstNew);
+  $('rate-equal-diff').textContent = formatSignedWon(r.equalFirstDiff);
+  setDeltaRow('rate-equal-delta-row', r.equalFirstDiff);
+
+  const monthlyLabel = dir === 'down' ? '월 절감 이자' : dir === 'up' ? '월 추가 부담' : '월 이자 변화';
+  const annualLabel = dir === 'down' ? '연 절감 이자' : dir === 'up' ? '연 추가 부담' : '연 이자 변화';
+  $('rate-bd-monthly-k').textContent = `${monthlyLabel} (단순)`;
+  $('rate-bd-annual-k').textContent = `${annualLabel} (단순)`;
+  $('rate-bd-delta').textContent = `${input.newRate.toFixed(2)}% − ${input.oldRate.toFixed(2)}% = ${formatSignedPp(r.deltaPctP)}`;
+  $('rate-bd-old-monthly').textContent = `${formatEokMan(r.balanceMan)} × ${input.oldRate.toFixed(2)}% ÷ 12 = ${formatWon(r.oldMonthlySimple)}`;
+  $('rate-bd-new-monthly').textContent = `${formatEokMan(r.balanceMan)} × ${input.newRate.toFixed(2)}% ÷ 12 = ${formatWon(r.newMonthlySimple)}`;
+  $('rate-bd-monthly-extra').textContent = formatSignedWon(r.monthlyExtra);
+  $('rate-bd-annual-extra').textContent = formatSignedWon(r.annualExtra);
+  $('rate-bd-annuity').textContent = `${formatWon(r.annuityOld)} → ${formatWon(r.annuityNew)} (차이 ${formatSignedWon(r.annuityDiff)})`;
+  $('rate-bd-equal').textContent = `${formatWon(r.equalFirstOld)} → ${formatWon(r.equalFirstNew)} (차이 ${formatSignedWon(r.equalFirstDiff)})`;
+  $('rate-bd-term').textContent = `${formatNumber(input.years)}년 (${r.months}개월)`;
+
+  const warns = [];
+  if (dir === 'same') {
+    warns.push('기존 금리와 변경 금리가 같습니다. 변경 연금리를 바꿔 입력하면 부담 변화가 표시됩니다.');
+  }
+  renderWarns($('rate-warn'), warns);
+}
+
+function buildRateSummary(input, r) {
+  return [
+    '[주담대 금리 변동 시뮬레이션] 참고용 · 단순 시뮬레이션',
+    `조건: 대출 잔액 ${formatEokMan(r.balanceMan)} (${formatInt(r.balanceMan)}만 원) · 기존 ${input.oldRate.toFixed(2)}% → 변경 ${input.newRate.toFixed(2)}% · 남은 만기 ${formatNumber(input.years)}년`,
+    `금리 변동 폭: ${formatSignedPp(r.deltaPctP)}`,
+    `단순 연이자 기준: 월 ${formatSignedWon(r.monthlyExtra)} · 연 ${formatSignedWon(r.annualExtra)}`,
+    `월 이자: 기존 ${formatWon(r.oldMonthlySimple)} → 변경 ${formatWon(r.newMonthlySimple)}`,
+    `원리금균등 월 상환액: ${formatWon(r.annuityOld)} → ${formatWon(r.annuityNew)} (차이 ${formatSignedWon(r.annuityDiff)})`,
+    `원금균등 첫 달 상환액: ${formatWon(r.equalFirstOld)} → ${formatWon(r.equalFirstNew)} (차이 ${formatSignedWon(r.equalFirstDiff)})`,
+    '단순 시뮬레이션이며 실제 이자는 월별 일수·우대금리·잔액 감소에 따라 달라집니다.',
+    `계산 링크: ${currentShareUrl()}`,
+  ].join('\n');
+}
+
+function resetRate() {
+  $('rate-balance').value = RATE_DEFAULTS.balance;
+  $('rate-old').value = RATE_DEFAULTS.oldRate.toFixed(2);
+  $('rate-new').value = RATE_DEFAULTS.newRate.toFixed(2);
+  $('rate-years').value = RATE_DEFAULTS.years;
+  renderRate();
+  writeUrl();
+}
+
+if (hasRate) {
+  $('rate-form').addEventListener('submit', (event) => event.preventDefault());
+  $('rate-form').addEventListener('input', () => { renderRate(); writeUrl(); });
+  $('rate-form').addEventListener('change', () => { renderRate(); writeUrl(); });
+  $('rate-reset').addEventListener('click', resetRate);
+
+  for (const btn of $$('.balance-chip')) {
+    btn.addEventListener('click', () => {
+      $('rate-balance').value = btn.dataset.balance;
+      renderRate();
+      writeUrl();
+    });
+  }
+
+  $('rate-copy-result').addEventListener('click', async () => {
+    const input = readRateInput();
+    if (!isValidRateInput(input)) {
+      flash('rate-msg', '입력값을 확인해 주세요');
+      return;
+    }
+    const ok = await copyText(buildRateSummary(input, calcRateHike(input)));
+    flash('rate-msg', ok ? '결과를 복사했습니다' : '복사에 실패했습니다');
+  });
+
+  $('rate-copy-link').addEventListener('click', async () => {
+    const ok = await copyText(currentShareUrl());
+    flash('rate-msg', ok ? '링크를 복사했습니다' : '링크 복사에 실패했습니다');
+  });
+}
+
 /* ─────────────────────────── URL 파라미터 → 입력값 ─────────────────────────── */
 
 function applyParams() {
@@ -537,6 +728,14 @@ function applyParams() {
     }
   }
 
+  // 주담대 금리 인상
+  if (hasRate) {
+    setVal('rate-balance', 'bal', 0, RATE_LIMITS.balanceMax);
+    setVal('rate-old', 'old', 0, RATE_LIMITS.rateMax);
+    setVal('rate-new', 'new', 0, RATE_LIMITS.rateMax);
+    setVal('rate-years', 'term', RATE_LIMITS.yearsMin, RATE_LIMITS.yearsMax);
+  }
+
   // 자동차 · EV 충전비
   if (hasEv) {
     setVal('ev-km', 'km', 0, EV_LIMITS.monthlyKmMax);
@@ -547,15 +746,16 @@ function applyParams() {
   }
 
   if (!hasDsr) return 'ev';
-  if (!hasEv) return 'dsr';
   const tab = p.get('tab');
-  return tab === 'ev' ? 'ev' : 'dsr';
+  if (tab === 'ev' || tab === 'rate' || tab === 'dsr') return resolveTab(tab);
+  return 'dsr';
 }
 
 /* ─────────────────────────── 초기화 ─────────────────────────── */
 
 const initialTab = applyParams();
 if (hasDsr) renderDSR();
+if (hasRate) renderRate();
 if (hasEv) renderEV();
 setTab(initialTab, { updateUrl: false });
 

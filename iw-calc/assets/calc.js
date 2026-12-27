@@ -249,6 +249,90 @@ export function calcEV(input) {
   };
 }
 
+/* ─────────────────────────── 주담대 금리 인상 ─────────────────────────── */
+
+export const RATE_DEFAULTS = {
+  balance: 50000, // 만 원 (5억 원)
+  oldRate: 4.17, // 기존 연금리(%)
+  newRate: 4.7, // 변경 연금리(%)
+  years: 30, // 남은 만기(년)
+};
+
+/** 대출 잔액 빠른 선택 칩 — 만 원 단위 */
+export const RATE_BALANCE_PRESETS = [
+  { balance: 30000, label: '3억' },
+  { balance: 40000, label: '4억' },
+  { balance: 50000, label: '5억' },
+  { balance: 70000, label: '7억' },
+];
+
+export const RATE_LIMITS = {
+  balanceMax: 1000000, // 만 원 (100억 원)
+  rateMax: 30, // 연 %
+  yearsMin: 1,
+  yearsMax: 60,
+};
+
+/**
+ * 주담대 금리 변동(인상·인하) 시 이자·월 상환액 부담 변화
+ * 금액 단위: 원. 단순 이자는 잔액이 그대로인 상태에서
+ *   연이자 = 잔액 × 연금리, 월 이자 = 연이자 ÷ 12
+ * @param {object} input
+ * @param {number} input.balance 대출 잔액(만 원)
+ * @param {number} input.oldRate 기존 연금리(%)
+ * @param {number} input.newRate 변경 연금리(%)
+ * @param {number} input.years 남은 만기(년)
+ */
+export function calcRateHike(input) {
+  const balanceMan = Math.max(0, Number(input.balance) || 0);
+  const oldRate = Math.max(0, Number(input.oldRate) || 0);
+  const newRate = Math.max(0, Number(input.newRate) || 0);
+  const years = Math.max(0, Number(input.years) || 0);
+  const principal = balanceMan * 10000; // 원
+  const months = Math.round(years * 12);
+
+  const deltaPctP = newRate - oldRate;
+  const oldMonthlySimple = (principal * (oldRate / 100)) / 12;
+  const newMonthlySimple = (principal * (newRate / 100)) / 12;
+  const monthlyExtra = newMonthlySimple - oldMonthlySimple;
+  const annualExtra = monthlyExtra * 12;
+
+  // 원리금균등: 매월 같은 금액(원금+이자)
+  const annuityOld = annuityMonthlyPayment(principal, oldRate, years);
+  const annuityNew = annuityMonthlyPayment(principal, newRate, years);
+  const annuityDiff = annuityNew - annuityOld;
+
+  // 원금균등: 첫 달 상환액 = 월 원금(잔액 ÷ 개월 수) + 첫 달 이자(잔액 × 연금리 ÷ 12)
+  const equalPrincipalMonthly = months > 0 ? principal / months : 0;
+  const equalFirstOld = months > 0 ? equalPrincipalMonthly + oldMonthlySimple : 0;
+  const equalFirstNew = months > 0 ? equalPrincipalMonthly + newMonthlySimple : 0;
+  const equalFirstDiff = equalFirstNew - equalFirstOld;
+
+  const direction = deltaPctP > 0 ? 'up' : deltaPctP < 0 ? 'down' : 'same';
+
+  return {
+    balanceMan,
+    principal,
+    oldRate,
+    newRate,
+    years,
+    months,
+    deltaPctP,
+    oldMonthlySimple,
+    newMonthlySimple,
+    monthlyExtra,
+    annualExtra,
+    annuityOld,
+    annuityNew,
+    annuityDiff,
+    equalPrincipalMonthly,
+    equalFirstOld,
+    equalFirstNew,
+    equalFirstDiff,
+    direction,
+  };
+}
+
 /* ─────────────────────────── 표시용 포맷터 ─────────────────────────── */
 
 export function formatInt(v) {
@@ -291,6 +375,21 @@ export function formatCompactWon(v) {
   if (abs >= 100000000) return `${sign}${formatNumber(abs / 100000000, 2)}억 원`;
   if (abs >= 10000) return `${sign}${formatNumber(abs / 10000, 1)}만 원`;
   return `${sign}${abs.toLocaleString('ko-KR')}원`;
+}
+
+/** 부호 포함 원화 — 220833 → "+220,833원", -2650000 → "−2,650,000원", 0 → "0원" */
+export function formatSignedWon(v) {
+  const n = Math.round(Number(v) || 0);
+  if (n === 0) return '0원';
+  return `${n > 0 ? '+' : '−'}${Math.abs(n).toLocaleString('ko-KR')}원`;
+}
+
+/** 부호 포함 %p — 0.53 → "+0.53%p", -0.53 → "−0.53%p", 0 → "0.00%p" */
+export function formatSignedPp(v) {
+  const n = Number(v) || 0;
+  const abs = Math.abs(n).toFixed(2);
+  if (Number(abs) === 0) return '0.00%p';
+  return `${n > 0 ? '+' : '−'}${abs}%p`;
 }
 
 /** 소수점 자르기 — 30 → "30", 30.5 → "30.5" */
