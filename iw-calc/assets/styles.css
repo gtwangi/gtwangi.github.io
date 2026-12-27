@@ -802,6 +802,39 @@ legend.label { padding: 0; }
 }
 .footer-links span { color: var(--ink-mute); }
 
+/* ───────────── 페이지 간 링크 (/ev/ ↔ 홈) ───────────── */
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.page-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #1E3A6E;
+  background: #fff;
+  border: 1.5px solid var(--blue-line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.page-nav a:hover { border-color: var(--blue); color: var(--blue-deep); background: var(--blue-soft); }
+
+.panel-link { margin-top: 8px; }
+.panel-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 /* ───────────── 반응형 ───────────── */
 
 @media (min-width: 720px) {

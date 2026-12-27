@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전기차 충전비 계산기 — EV 충전비 vs 유류비 비교 | iw-calc</title>
+  <meta name="description" content="월 주행거리·전기차 전비·충전 단가·내연기관 연비·휘발유 가격을 넣으면 월 충전비와 유류비, 절약 금액, 100km당 비용을 바로 비교하는 무료 계산기. 설치·로그인 없이 브라우저에서만 계산하며 개인정보를 수집하지 않습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#F6F9FF">
+  <link rel="canonical" href="https://gtwangi.github.io/iw-calc/ev/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="iw-calc">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="전기차 충전비 계산기 — EV 충전비 vs 유류비 비교">
+  <meta property="og:description" content="월 주행거리·전비·충전 단가·연비·유가를 넣으면 월 충전비와 유류비, 절약액을 바로 계산. 무료 · 설치 없음 · 개인정보 0.">
+  <meta property="og:url" content="https://gtwangi.github.io/iw-calc/ev/">
+  <meta property="og:image" content="https://gtwangi.github.io/iw-calc/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="iw-calc 전기차 충전비 vs 내연기관 유류비 비교 계산기">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="전기차 충전비 계산기 — EV 충전비 vs 유류비 비교">
+  <meta name="twitter:description" content="월 주행거리·전비·충전 단가·연비·유가를 넣으면 월 충전비와 유류비, 절약액을 바로 계산. 무료 · 개인정보 0.">
+  <meta name="twitter:image" content="https://gtwangi.github.io/iw-calc/assets/og.png">
+
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="module" src="../assets/app.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://gtwangi.github.io/iw-calc/ev/#app",
+        "name": "전기차 충전비 계산기 (EV vs 내연기관 유류비) — iw-calc",
+        "url": "https://gtwangi.github.io/iw-calc/ev/",
+        "description": "월 주행거리·전기차 전비·충전 단가·내연기관 연비·휘발유 가격으로 월 충전비와 유류비, 절약 금액을 비교하는 무료 정적 계산기. 모든 계산은 브라우저에서 처리하며 개인정보를 수집하지 않습니다.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "featureList": [
+          "전기차 충전비 vs 내연기관 유류비 비교",
+          "100km당 비용 비교",
+          "월·연 절약 금액 계산"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://gtwangi.github.io/iw-calc/ev/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "전비(km/kWh)와 연비(km/L)는 어디서 확인하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "전기차 전비는 차량 계기판의 누적 전비나 제원(환경부 표시)에서, 내연기관 연비는 차량 제원에서 확인할 수 있습니다. 전기차 전비는 계절·속도·난방 사용에 따라 크게 달라지므로, 실제 타고 있는 평균값을 넣는 것이 가장 정확합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "충전 단가 300원·350원·430원은 실제 요금인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아닙니다. 세 가지 단가는 비교를 돕기 위한 예시 기본값이며, 충전 요금제·시간대·회원 등급·사업자에 따라 다릅니다. 실제 이용하는 충전기의 요금표를 확인해 '충전 단가' 칸에 직접 입력하세요. 휘발유 가격도 예시 기본값입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "유지비 차이도 함께 계산되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "이 계산기는 에너지 비용(충전비와 유류비)만 비교합니다. 자동차세·보험료·정비비·타이어·감가상각·충전 설비 설치비 등은 포함하지 않습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "겨울철에도 같은 전비를 쓰면 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "겨울에는 배터리 저온 특성과 실내 난방으로 전비가 내려가는 경우가 많습니다. 겨울철 실제 전비를 입력하면 계절 영향을 반영한 충전비를 볼 수 있습니다."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://gtwangi.github.io/iw-calc/ev/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "iw-calc 무료 계산기", "item": "https://gtwangi.github.io/iw-calc/" },
+          { "@type": "ListItem", "position": 2, "name": "전기차 충전비 계산기", "item": "https://gtwangi.github.io/iw-calc/ev/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="iw-calc 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="26" height="26" rx="8" fill="#2563EB"/>
+            <rect x="8" y="7" width="16" height="6" rx="2" fill="#fff"/>
+            <circle cx="11" cy="18" r="1.9" fill="#fff"/>
+            <circle cx="16" cy="18" r="1.9" fill="#fff"/>
+            <circle cx="21" cy="18" r="1.9" fill="#fff"/>
+            <circle cx="11" cy="23.5" r="1.9" fill="#fff"/>
+            <circle cx="16" cy="23.5" r="1.9" fill="#fff"/>
+            <circle cx="21" cy="23.5" r="1.9" fill="#FDD35C"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>iw·calc</strong>
+          <small>무료 생활 계산기</small>
+        </span>
+      </a>
+      <span class="header-badge">로그인·설치 없음 · 개인정보 0</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">자동차 · 2026-12-26 기준 · 100% 브라우저 계산</p>
+      <h1>전기차 충전비, <span class="accent">유류비와 얼마 차이날까</span>.</h1>
+      <p class="lead">월 주행거리·전기차 전비·충전 단가와 비교할 내연기관 연비·휘발유 가격을 입력하면 월 충전비와 유류비, 절약 금액을 바로 비교합니다. 모든 계산은 이 기기 안에서만 처리되고, 입력값은 어디에도 전송·저장되지 않습니다.</p>
+      <ul class="trust-chips" aria-label="서비스 특징">
+        <li>100% 무료</li>
+        <li>개인정보 0</li>
+        <li>광고·추적 0</li>
+        <li>설치·회원가입 없음</li>
+      </ul>
+      <nav class="page-nav" aria-label="다른 계산기">
+        <a href="../">전체 계산기 홈</a>
+        <a href="../?tab=dsr">부동산 · 스트레스 DSR 한도 계산기</a>
+      </nav>
+    </section>
+
+    <noscript>
+      <p class="note amber">이 계산기는 브라우저의 JavaScript로 계산합니다. JavaScript를 켜고 다시 열어 주세요.</p>
+    </noscript>
+
+    <!-- ══════════════ 자동차 · EV 충전비 ══════════════ -->
+    <section id="panel-ev" class="panel" aria-label="전기차 충전비 vs 내연기관 유류비 비교">
+      <div class="panel-head">
+        <h2>전기차(EV) 충전비 vs 내연기관 유류비 비교</h2>
+        <p>에너지 비용만 단순 비교합니다. 충전 단가·유가·전비·연비는 모두 <b>예시 기본값</b>이며 실제 값으로 직접 수정하세요.</p>
+      </div>
+
+      <div class="calc-layout">
+        <form class="card form-card" id="ev-form" novalidate autocomplete="off">
+          <div class="card-head">
+            <h3>주행 조건 입력</h3>
+            <button type="button" class="btn small" id="ev-reset">기본값으로</button>
+          </div>
+
+          <div class="field">
+            <label for="ev-km">월 주행거리</label>
+            <div class="input-unit">
+              <input id="ev-km" type="number" inputmode="numeric" min="0" max="100000" step="50" value="1200">
+              <span>km</span>
+            </div>
+            <p class="hint">한 달에 타는 거리. 예: 하루 약 40km면 1,200km</p>
+          </div>
+
+          <div class="field">
+            <label for="ev-eff">전기차 전비</label>
+            <div class="input-unit">
+              <input id="ev-eff" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="5.5">
+              <span>km/kWh</span>
+            </div>
+            <p class="hint">배터리 1kWh로 가는 거리. 계기판의 평균 전비를 넣으면 더 정확</p>
+          </div>
+
+          <div class="field">
+            <label for="ev-price">충전 단가 <span class="tag-amber">예시 기본값</span></label>
+            <div class="input-unit">
+              <input id="ev-price" type="number" inputmode="numeric" min="0" max="10000" step="10" value="300" aria-describedby="ev-price-hint">
+              <span>원/kWh</span>
+            </div>
+            <div class="chips" role="group" aria-label="충전 단가 프리셋">
+              <button type="button" class="chip preset" data-price="300" aria-pressed="true">완속/집밥 300원</button>
+              <button type="button" class="chip preset" data-price="350" aria-pressed="false">공용 완속 350원</button>
+              <button type="button" class="chip preset" data-price="430" aria-pressed="false">수퍼차저·급속 430원</button>
+            </div>
+            <p class="hint" id="ev-price-hint">예시 기본값 — 직접 수정 가능. 요금제·시간대·회원 등급·사업자에 따라 다르니 실제 요금표를 확인하세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="ev-ice-eff">비교 내연기관 연비</label>
+            <div class="input-unit">
+              <input id="ev-ice-eff" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="12">
+              <span>km/L</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ev-fuel">휘발유 가격 <span class="tag-amber">예시 기본값</span></label>
+            <div class="input-unit">
+              <input id="ev-fuel" type="number" inputmode="numeric" min="0" max="10000" step="10" value="1680">
+              <span>원/L</span>
+            </div>
+            <p class="hint">예시 기본값 — 직접 수정 가능. 주유소 실제 가격을 넣어 보세요.</p>
+          </div>
+        </form>
+
+        <div class="results-col">
+          <section class="card result-card" id="ev-result" aria-live="polite" aria-atomic="true">
+            <div class="result-top">
+              <span class="result-kicker" id="ev-saving-label">예상 월 절약 금액</span>
+              <span class="pill amber">에너지 비용만 비교</span>
+            </div>
+            <p class="empty-text" id="ev-empty">월 주행거리·전비·연비를 1 이상 입력하면 비교 결과가 표시됩니다.</p>
+            <div id="ev-result-body" hidden>
+              <p class="result-big" id="ev-saving-big">—</p>
+              <p class="result-sub" id="ev-saving-sub">—</p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="k">100km당 전기차</span>
+                  <strong class="v" id="ev-per100-ev">—</strong>
+                </div>
+                <div class="stat">
+                  <span class="k">100km당 내연기관</span>
+                  <strong class="v" id="ev-per100-ice">—</strong>
+                </div>
+                <div class="stat">
+                  <span class="k" id="ev-annual-k">연간 절약</span>
+                  <strong class="v" id="ev-annual-saving">—</strong>
+                </div>
+              </div>
+
+              <div class="bars" aria-hidden="true">
+                <div class="bar-row">
+                  <div class="bar-head">
+                    <span>월 충전비 <em id="ev-note-ev">—</em></span>
+                    <strong id="ev-val-ev">—</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill blue" id="ev-bar-ev"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-head">
+                    <span>월 유류비 <em id="ev-note-ice">—</em></span>
+                    <strong id="ev-val-ice">—</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill amber" id="ev-bar-ice"></div></div>
+                </div>
+              </div>
+
+              <div class="warn-list" id="ev-warn" hidden></div>
+
+              <div class="actions">
+                <button type="button" class="btn primary" id="ev-copy-result">결과 복사</button>
+                <button type="button" class="btn" id="ev-copy-link">링크 복사</button>
+                <span class="msg" id="ev-msg" role="status"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3 class="card-title">계산 과정 한눈에</h3>
+            <dl class="breakdown">
+              <div><dt>월 필요 전력량</dt><dd id="ev-bd-kwh">—</dd></div>
+              <div><dt>월 충전비</dt><dd id="ev-bd-monthly-ev">—</dd></div>
+              <div><dt>월 필요 연료량</dt><dd id="ev-bd-liters">—</dd></div>
+              <div><dt>월 유류비</dt><dd id="ev-bd-monthly-ice">—</dd></div>
+              <div><dt>100km당 충전비</dt><dd id="ev-bd-per100-ev">—</dd></div>
+              <div><dt>100km당 유류비</dt><dd id="ev-bd-per100-ice">—</dd></div>
+              <div><dt>월 절약 금액</dt><dd id="ev-bd-saving">—</dd></div>
+              <div><dt>연 절약 금액</dt><dd id="ev-bd-annual">—</dd></div>
+            </dl>
+          </section>
+
+          <div class="note blue">
+            <strong>비교 범위 안내</strong> — 이 계산기는 에너지 비용(충전비·유류비)만 비교합니다. 취득세·자동차세·보험·정비·타이어·감가상각·충전 설비 설치비는 포함하지 않습니다. 전기차 전비는 계절과 주행 스타일에 따라 달라집니다(특히 겨울철 저온에서 감소).
+          </div>
+        </div>
+      </div>
+
+      <section class="card faq-card" aria-labelledby="ev-faq-title">
+        <h3 class="card-title" id="ev-faq-title">자주 묻는 질문 — EV 충전비</h3>
+        <details class="faq-item">
+          <summary>전비(km/kWh)와 연비(km/L)는 어디서 확인하나요?</summary>
+          <p class="faq-a">전기차 전비는 차량 계기판의 누적 전비나 제원(환경부 표시)에서, 내연기관 연비는 차량 제원에서 확인할 수 있습니다. 전기차 전비는 계절·속도·난방 사용에 따라 크게 달라지므로, 실제 타고 있는 평균값을 넣는 것이 가장 정확합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>충전 단가 300원·350원·430원은 실제 요금인가요?</summary>
+          <p class="faq-a">아닙니다. 세 가지 단가는 비교를 돕기 위한 예시 기본값이며, 충전 요금제·시간대·회원 등급·사업자에 따라 다릅니다. 실제 이용하는 충전기의 요금표를 확인해 '충전 단가' 칸에 직접 입력하세요. 휘발유 가격도 예시 기본값입니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>유지비 차이도 함께 계산되나요?</summary>
+          <p class="faq-a">이 계산기는 에너지 비용(충전비와 유류비)만 비교합니다. 자동차세·보험료·정비비·타이어·감가상각·충전 설비 설치비 등은 포함하지 않습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>겨울철에도 같은 전비를 쓰면 되나요?</summary>
+          <p class="faq-a">겨울에는 배터리 저온 특성과 실내 난방으로 전비가 내려가는 경우가 많습니다. 겨울철 실제 전비를 입력하면 계절 영향을 반영한 충전비를 볼 수 있습니다.</p>
+        </details>
+      </section>
+
+      <section class="card sources-card" aria-labelledby="ev-src-title">
+        <h3 class="card-title" id="ev-src-title">단가·연비 기준 안내</h3>
+        <ul class="source-notes">
+          <li>충전 단가 프리셋(300원·350원·430원)과 휘발유 가격(1,680원)은 2026년 12월 기준의 <b>예시 기본값</b>이며 공식 고시가 아닙니다.</li>
+          <li>실제 충전 요금은 충전사업자 요금표를, 유가는 주유소 가격을 확인해 직접 입력하세요.</li>
+          <li>전비·연비는 차량 계기판 또는 제원 표시값을 기준으로 입력하세요.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>iw·calc</strong> — 서버·DB·광고·분석 도구 없이 GitHub Pages에서 제공하는 무료 정적 계산기입니다. 입력값은 이 브라우저 밖으로 전송되지 않으며, 공유 링크에는 입력값이 URL 파라미터로만 담깁니다.</p>
+      <p class="footer-links">
+        <a href="../">전체 계산기 홈</a>
+        <span>·</span>
+        <a href="../?tab=dsr">스트레스 DSR 계산기</a>
+        <span>·</span>
+        <a href="https://github.com/gtwangi/iw-calc" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+        <span>·</span>
+        <a href="../llms.txt">llms.txt</a>
+        <span>·</span>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
