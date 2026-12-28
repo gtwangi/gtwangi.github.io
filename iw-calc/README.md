@@ -15,7 +15,7 @@
 | `assets/calc.js` | 순수 계산 함수 (스트레스 DSR·주담대 금리 인상·EV·포맷터). DOM·네트워크 의존 없음 |
 | `assets/app.js` | UI 연결, 결과 복사, URL 파라미터 공유 |
 | `assets/fonts/` | Noto Sans KR 400·700·800 서브셋 (OFL) |
-| `assets/og.png`, `assets/favicon.svg` | Open Graph 이미지·파비콘 |
+| `assets/og-v2.png`, `assets/favicon.svg` | Open Graph 이미지·파비콘 |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | 검색·AI 크롤러용 안내 |
 | `tests/calc.test.mjs` | Node 단위 테스트 (`node --test`) |
 

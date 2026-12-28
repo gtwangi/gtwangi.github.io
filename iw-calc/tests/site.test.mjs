@@ -59,7 +59,7 @@ test('/ev/ 단독 페이지: 전용 title·description·canonical·OG 메타가 
   assert.equal(metaContent(html, 'property', 'og:type'), 'website');
   assert.match(metaContent(html, 'property', 'og:title') ?? '', /전기차 충전비/);
   assert.ok((metaContent(html, 'property', 'og:description') ?? '').length > 20);
-  assert.equal(metaContent(html, 'property', 'og:image'), `${HOME}assets/og.png`);
+  assert.equal(metaContent(html, 'property', 'og:image'), `${HOME}assets/og-v2.png`);
   assert.equal(metaContent(html, 'name', 'twitter:card'), 'summary_large_image');
   assert.match(html, /<html lang="ko">/);
 });
@@ -69,7 +69,7 @@ test('/ev/ 단독 페이지: 자산은 상대경로로 재사용하고 파일이
   assert.match(html, /<link rel="stylesheet" href="\.\.\/assets\/styles\.css">/);
   assert.match(html, /<script type="module" src="\.\.\/assets\/app\.js"><\/script>/);
   assert.match(html, /<link rel="icon" href="\.\.\/assets\/favicon\.svg" type="image\/svg\+xml">/);
-  for (const rel of ['ev/index.html', 'assets/styles.css', 'assets/app.js', 'assets/calc.js', 'assets/favicon.svg', 'assets/og.png']) {
+  for (const rel of ['ev/index.html', 'assets/styles.css', 'assets/app.js', 'assets/calc.js', 'assets/favicon.svg', 'assets/og-v2.png']) {
     assert.ok(existsSync(path.join(ROOT, rel)), `${rel} 파일이 있어야 합니다`);
   }
   // 중복 JS 없이 기존 app.js/calc.js를 그대로 쓴다
@@ -182,6 +182,22 @@ test('app.js는 EV 패널만 있는 단독 페이지에서 DSR을 건너뛴다',
   // DSR·EV 이벤트 연결이 각각 hasDsr / hasEv 블록 안에 있는지
   assert.match(js, /if \(hasDsr\) \{\s*\n\s*\$\('dsr-form'\)/);
   assert.match(js, /if \(hasEv\) \{\s*\n\s*\$\('ev-form'\)/);
+});
+
+test('OG 이미지: 1200×630 PNG이고 메타 크기·URL과 일치한다 (메인·/ev/)', () => {
+  const home = read('index.html');
+  assert.equal(metaContent(home, 'property', 'og:image'), `${HOME}assets/og-v2.png`);
+  assert.equal(metaContent(home, 'name', 'twitter:image'), `${HOME}assets/og-v2.png`);
+  assert.equal(metaContent(home, 'property', 'og:image:width'), '1200');
+  assert.equal(metaContent(home, 'property', 'og:image:height'), '630');
+  const ev = read('ev/index.html');
+  assert.equal(metaContent(ev, 'property', 'og:image'), `${HOME}assets/og-v2.png`);
+  assert.equal(metaContent(ev, 'name', 'twitter:image'), `${HOME}assets/og-v2.png`);
+
+  const img = readFileSync(path.join(ROOT, 'assets/og-v2.png'));
+  assert.equal(img.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'PNG 시그니처');
+  assert.equal(img.readUInt32BE(16), 1200, 'PNG 너비');
+  assert.equal(img.readUInt32BE(20), 630, 'PNG 높이');
 });
 
 test('메인 페이지 title·canonical은 그대로 유지된다', () => {
